@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아현동 804-2 겸손방송국</title>
+<meta name="claude:search" content="서울 아현동 804-2 대지에 짓는 방송·공연 복합건물의 건축 설계안 8판. 계단식과 평면식 무대형 스튜디오 두 곳을 위아래로 쌓고 라디오 스튜디오 두 곳을 맨 위 7층에 둔 지상 7층, 지하 4층 계획. 돌려 볼 수 있는 3D 모델, 층별 평면도, 단면도와 입면도, 스튜디오 확대 도면, 주차와 법규 점검표를 담았다. 페이지는 도면 위주이고 설명과 변경 이력은 왼쪽에서 펼치는 레이어에 있다. 도면 시트처럼 차분한 회색 바탕에 붉은 강조색.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+/* 레이아웃: 도면 시트. 페이지에는 표제란 → 3D 뷰어 → 평면도 → 단면·입면 → 스튜디오 도면만 둔다.
+   설명 글과 표는 왼쪽에서 펼치는 레이어(#layer)에 있고 처음에는 닫혀 있다.
+   숫자 글꼴은 0에 사선이나 점이 없는 것을 쓴다 (1.0이 1.8로 읽히지 않게). */
+:root {
+  --paper: #eceef1;
+  --panel: #ffffff;
+  --ink: #141a22;
+  --muted: #5b6573;
+  --line: #c9ced6;
+  --accent: #dc3227;   /* 온에어 레드: 방송 신호, 강조 */
+  --tech: #2a69bd;     /* 유리, 조정실, 케이블 */
+  --c-hall: #d6584c; --c-control: #3f79c4; --c-support: #d7a341; --c-public: #2c9d96;
+  --c-office: #8b9ea9; --c-care: #e8c24a; --c-rest: #b58ad6; --c-core: #596069; --c-parking: #a3a8ad; --c-mech: #6d7a8e; --c-outdoor: #7aad66;
+  --display: "Gothic A1", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --mono: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;   /* 치수와 EL: 0이 8로 보이지 않는 글꼴 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #0f1318; --panel: #171c23; --ink: #e9ecf0; --muted: #9aa4b1; --line: #2c343f; --accent: #ff5146; --tech: #6aa6f2; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #0f1318; --panel: #171c23; --ink: #e9ecf0; --muted: #9aa4b1; --line: #2c343f; --accent: #ff5146; --tech: #6aa6f2; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15.5px; line-height: 1.65; word-break: keep-all; }
+.sheet { max-width: 1180px; margin: 0 auto; padding: 18px 20px 80px; display: flex; flex-direction: column; gap: 38px; container-type: inline-size; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-size: 16.5px; font-weight: 600; }
+p { margin: 0; max-width: 66ch; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+svg text, .eyebrow, .tblock dd, .floors button, .lbl span, .lvl span, td.no { font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+.lead { font-size: 18px; max-width: 58ch; }
+section { display: flex; flex-direction: column; gap: 18px; }
+.sec-head { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.sec-no { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+a { color: var(--tech); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 표제란 */
+.title { display: flex; flex-direction: column; gap: 10px; }
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.tblock { display: grid; grid-template-columns: repeat(6, 1fr); border: 1.5px solid var(--ink); background: var(--panel); }
+.tblock div { padding: 7px 12px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tblock div:last-child { border-right: 0; }
+.tblock dt { font-size: 11.5px; color: var(--muted); }
+.tblock dd { margin: 0; font-family: var(--mono); font-size: 15.5px; font-weight: 600; }
+.tblock small { font-size: 11.5px; color: var(--muted); font-family: var(--body); }
+dl { margin: 0; }
+@media (max-width: 860px) { .tblock { grid-template-columns: repeat(3, 1fr); } .tblock div:nth-child(3) { border-right: 0; } .tblock div:nth-child(-n+3) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 480px) { .tblock { grid-template-columns: repeat(2, 1fr); } .tblock div { border-bottom: 1px solid var(--line); } .tblock div:nth-child(even) { border-right: 0; } .tblock div:nth-child(3) { border-right: 1px solid var(--line); } }
+
+/* 3D 뷰어 */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1.5px solid var(--ink); background: var(--panel); border-radius: 4px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 13px; cursor: pointer; font-size: 14px; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:hover:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.stage3d { position: relative; height: clamp(430px, 58vw, 700px); background: #0d1118; border-radius: 4px; overflow: hidden; border: 1.5px solid var(--ink); }
+#gl { position: absolute; inset: 0; }
+.walkbar { position: absolute; left: 10px; top: 10px; display: none; gap: 6px; flex-wrap: wrap; }
+.walkbar.on { display: flex; }
+.walkbar button { background: rgba(13,17,24,0.78); color: #e9ecf0; border: 1px solid rgba(255,255,255,0.28); border-radius: 3px; font: inherit; font-size: 13px; padding: 6px 10px; cursor: pointer; }
+.walkbar button:hover { background: rgba(40,46,58,0.9); }
+#gl[data-view^="walk"] canvas { cursor: grab; }
+.stage3d.walking .floors { display: none; }
+.liftbar { position: absolute; right: 10px; top: 10px; display: none; flex-direction: column; gap: 5px; background: rgba(13,17,24,0.86); color: #e9ecf0; padding: 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.25); font-size: 13px; max-height: calc(100% - 20px); overflow: auto; z-index: 3; }
+.liftbar.on { display: flex; }
+.liftbar span { font-size: 12px; opacity: 0.75; margin-bottom: 2px; }
+.liftbar button { background: #20262f; color: #e9ecf0; border: 1px solid rgba(255,255,255,0.28); border-radius: 3px; font: inherit; padding: 5px 14px; cursor: pointer; }
+.liftbar button:hover:not(:disabled) { background: #dc3227; border-color: #dc3227; }
+.liftbar button:disabled { opacity: 0.45; cursor: default; border-color: #dc3227; }
+.fade { position: absolute; inset: 0; background: #05070a; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 2; }
+.fade.on { opacity: 1; }
+#gl canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.label-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#gl { isolation: isolate; }   /* 방 이름표가 설명 패널 위로 올라오지 않게 */
+.lbl { font: 600 11.5px/1.25 var(--body); color: #141a22; background: rgba(255,255,255,0.92); padding: 3px 7px; border-radius: 3px; white-space: nowrap; display: flex; flex-direction: column; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+.lbl span { font: 400 10.5px var(--mono); color: #5b6573; }
+.lvl { font: 600 12.5px/1.25 var(--body); color: #fff; background: rgba(13,17,24,0.82); padding: 4px 9px; border-radius: 3px; white-space: nowrap; display: flex; flex-direction: column; border-right: 3px solid #dc3227; }
+.lvl span { font: 400 10.5px var(--mono); color: #c3cad4; }
+.lvl em { font-style: normal; }
+[data-view="section"] .lvl em { display: none; }
+[data-view="explode"] .lvl { flex-direction: row; align-items: baseline; gap: 8px; }
+.floors { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 3px; }
+.floors button { border: 0; border-radius: 3px; background: rgba(13,17,24,0.72); color: #e9ecf0; font: 500 12px var(--mono); padding: 4px 9px; cursor: pointer; text-align: left; min-width: 44px; }
+.floors button[aria-pressed="true"] { background: #dc3227; color: #fff; }
+.floors button:hover:not([aria-pressed="true"]) { background: rgba(13,17,24,0.95); }
+.hud { position: absolute; left: 10px; bottom: 10px; right: 76px; max-width: 560px; background: rgba(13,17,24,0.78); color: #e9ecf0; font-size: 13px; line-height: 1.5; padding: 8px 12px; border-radius: 3px; border-left: 3px solid #dc3227; }
+.secctl { position: absolute; left: 10px; top: 10px; background: rgba(13,17,24,0.82); color: #e9ecf0; padding: 8px 12px; border-radius: 3px; display: none; align-items: center; gap: 10px; font: 12px var(--mono); }
+.secctl.on { display: flex; }
+.secctl input { width: min(240px, 40vw); accent-color: #dc3227; }
+.glfail { color: #e9ecf0; padding: 40px 24px; max-width: 46ch; }
+.hallbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; }
+.hallbar strong { font-family: var(--display); font-weight: 600; }
+.hallbar p { font-size: 13.5px; color: var(--muted); flex: 1 1 280px; }
+.ghost { border: 1.5px solid var(--ink); background: transparent; border-radius: 4px; padding: 6px 12px; cursor: pointer; font-size: 13.5px; }
+@media (max-width: 640px) {
+  .floors { flex-direction: row; left: 8px; right: 8px; top: 8px; overflow-x: auto; }
+  .floors button { min-width: 40px; text-align: center; }
+  .hud { right: 10px; font-size: 12px; }
+  .secctl { top: 46px; }
+}
+
+/* 개념 */
+.moves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); background: var(--panel); }
+.moves article { padding: 18px 20px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.moves article:last-child { border-right: 0; }
+.moves .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.moves p { font-size: 14.5px; }
+@media (max-width: 860px) { .moves { grid-template-columns: 1fr; } .moves article { border-right: 0; border-bottom: 1px solid var(--line); } .moves article:last-child { border-bottom: 0; } }
+ol.seq { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; max-width: 70ch; }
+ol.seq li::marker { font-family: var(--mono); color: var(--accent); }
+
+/* 표 */
+.tw { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: 12.5px; color: var(--muted); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.mono { font-size: 12.5px; }
+td.no { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+.pill { display: inline-block; font: 500 11px var(--mono); padding: 1px 7px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: #23875a; }
+.pill.ask { color: #b06c00; }
+:root[data-theme="dark"] .pill.ok { color: #58c693; } :root[data-theme="dark"] .pill.ask { color: #f0b04a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pill.ok { color: #58c693; } :root:not([data-theme="light"]) .pill.ask { color: #f0b04a; } }
+.note { font-size: 13.5px; color: var(--muted); max-width: 76ch; }
+
+/* 도면 */
+.drawing { border: 1.5px solid var(--ink); background: var(--panel); overflow-x: auto; }
+.drawing svg { display: block; width: 100%; height: auto; min-width: 620px; }
+.drawing.sec svg { min-width: 760px; }
+.drawing.narrow svg { min-width: 0; max-width: 380px; margin: 0 auto; }
+.plan-wrap { display: flex; flex-direction: column; gap: 14px; }
+.plan-wrap > button { align-self: flex-start; }
+#plan svg { max-width: 940px; margin: 0 auto; }
+.plan-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.plan-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.plan-title .mono { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; border: 1px solid var(--ink); }
+.legend b { font-weight: 500; }
+.flowkey i { width: 18px; height: 0; border: 0; border-top: 2.5px dashed; border-radius: 0; vertical-align: 3px; }
+.pair { display: grid; grid-template-columns: minmax(250px, 350px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
+.studio { display: flex; flex-direction: column; gap: 14px; }
+.studio-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 16px; align-items: start; }
+@container (max-width: 1080px) { .sp { grid-template-columns: 1fr; } }
+
+svg text { font-family: var(--body); fill: var(--ink); }
+.pl-t { font-size: 11.5px; font-weight: 600; } .pl-ts { font-size: 9.5px; }
+.pl-a, .pl-dim, .sc-d { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.pl-a { font-weight: 400; }
+.pl-tx { font-size: 8.8px; fill: var(--muted); } .pl-tw { font-size: 10px; fill: #fff; font-weight: 600; }
+.pl-ctx { font-size: 11px; fill: var(--muted); letter-spacing: 0.06em; }
+.pl-red, .sc-red { fill: var(--accent) !important; }
+.pl-halo, .sc-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; stroke-opacity: 0.85; }
+.pl-site { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 7 4; }
+.pl-grid { stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 2 4; }
+.pl-floor { fill: var(--panel); stroke: none; }
+.pl-room, .sc-room { stroke: var(--ink); stroke-width: 1; }
+.cat-hall { fill: color-mix(in srgb, var(--c-hall) 30%, var(--panel)); } .cat-control { fill: color-mix(in srgb, var(--c-control) 28%, var(--panel)); }
+.cat-support { fill: color-mix(in srgb, var(--c-support) 30%, var(--panel)); } .cat-public { fill: color-mix(in srgb, var(--c-public) 26%, var(--panel)); }
+.cat-office { fill: color-mix(in srgb, var(--c-office) 26%, var(--panel)); } .cat-care { fill: color-mix(in srgb, var(--c-care) 38%, var(--panel)); }
+.cat-rest { fill: color-mix(in srgb, var(--c-rest) 32%, var(--panel)); }
+.cat-core { fill: color-mix(in srgb, var(--c-core) 24%, var(--panel)); } .cat-parking { fill: color-mix(in srgb, var(--c-parking) 22%, var(--panel)); }
+.cat-mech { fill: color-mix(in srgb, var(--c-mech) 30%, var(--panel)); } .cat-outdoor { fill: color-mix(in srgb, var(--c-outdoor) 28%, var(--panel)); }
+.pl-out { stroke-dasharray: 4 3; stroke-width: 0.8; } .pl-nowall { stroke: none; }
+.pl-outl { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linejoin: miter; }
+.pl-rail { fill: none; stroke: var(--ink); stroke-width: 0.9; stroke-dasharray: 5 2; }
+.pl-bub { fill: var(--panel); stroke: var(--muted); stroke-width: 1; } .pl-bubt { font-family: var(--mono); font-size: 8.5px; fill: var(--ink); } .pl-dimln { stroke: var(--muted); stroke-width: 0.8; }
+.pl-acc { fill: rgba(47,111,214,0.25); stroke: #2f6fd6; stroke-width: 1.2; } .pl-turn { fill: none; stroke: #2f6fd6; stroke-width: 0.9; stroke-dasharray: 3 3; } .pl-fix { fill: #fff; stroke: var(--muted); stroke-width: 0.8; } .sc-ceil { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 5 3; }
+.pl-shear { stroke: var(--accent); stroke-width: 3.4; opacity: 0.8; } .pl-gap { stroke: var(--panel); stroke-width: 4.4; } .pl-door { fill: none; stroke: var(--ink); stroke-width: 0.8; } .pl-fire { stroke: var(--accent); stroke-width: 1.4; } .pl-slide { stroke-width: 2; } .pl-track { stroke-dasharray: 2 2; }
+.pl-win, .sc-glass { stroke: var(--tech); stroke-width: 2.4; }
+.pl-stage, .sc-stage { fill: #23262c; stroke: var(--muted); stroke-width: 0.5; } .pl-led, .sc-led, .sc-rec { fill: var(--accent); }
+.pl-seat { fill: var(--c-hall); opacity: 0.8; } .pl-lock { fill: var(--panel); stroke: var(--ink); stroke-width: 0.9; stroke-dasharray: 3 2; }
+.pl-foh { fill: var(--ink); opacity: 0.72; }
+.pl-void { fill: url(#hatch); stroke: var(--accent); stroke-width: 1.2; } .pl-hatch { stroke: var(--accent); stroke-width: 0.8; opacity: 0.45; }
+.pl-set { fill: none; stroke: var(--muted); stroke-width: 0.8; } .pl-green { fill: #5f8f52; fill-opacity: 0.55; stroke: #7fb86a; stroke-width: 0.8; } .pl-raise { fill: none; stroke: var(--tech); stroke-width: 0.9; stroke-dasharray: 3 2; }
+.pl-arrh { fill: var(--muted); }
+.pl-flow { fill: none; stroke-width: 2; stroke-dasharray: 6 3; stroke-linejoin: round; }
+.pl-flow-a { stroke: var(--c-public); } .pl-fa { fill: var(--c-public); } .pl-flow-p { stroke: var(--c-support); } .pl-fp { fill: var(--c-support); } .pl-flow-e { stroke: var(--c-control); } .pl-fe { fill: var(--c-control); }
+.pl-fire { fill: url(#fireh); stroke: #d9a400; stroke-width: 1.8; } .pl-fireh { stroke: #d9a400; stroke-width: 1.1; opacity: 0.6; } .pl-bay { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 3; } .pl-play { fill: var(--c-care); opacity: 0.55; }
+.pl-stall { fill: none; stroke: var(--muted); stroke-width: 0.7; } .pl-court { fill: color-mix(in srgb, var(--c-parking) 34%, var(--panel)); } .pl-pv { fill: var(--tech); opacity: 0.35; }
+.pl-ev { fill: var(--panel); stroke: var(--ink); stroke-width: 0.8; } .pl-evx, .pl-tread { stroke: var(--muted); stroke-width: 0.5; } .pl-shaft { fill: color-mix(in srgb, var(--tech) 22%, var(--panel)); stroke: var(--tech); stroke-width: 0.8; }
+.pl-sec { stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 12 3 2 3; } .pl-secT { font-family: var(--mono); font-size: 12px; font-weight: 500; fill: var(--accent); }
+.pl-north { fill: var(--ink); } .pl-bar1 { fill: var(--ink); } .pl-bar2 { fill: none; stroke: var(--ink); stroke-width: 1; }
+.pl-colm { fill: var(--ink); }
+.pl-walk { fill: color-mix(in srgb, var(--c-public) 18%, var(--panel)); stroke: var(--c-public); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.pl-compact { fill: color-mix(in srgb, var(--c-control) 14%, var(--panel)); stroke: var(--c-control); stroke-width: 0.9; }
+.pl-acc { fill: color-mix(in srgb, var(--tech) 22%, var(--panel)); stroke: var(--tech); stroke-width: 0.8; }
+.pl-stack { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 2; }
+.pl-tier { stroke: var(--muted); stroke-width: 0.6; } .pl-over { opacity: 0.5; }
+.pl-trench { fill: color-mix(in srgb, var(--c-public) 24%, var(--panel)); stroke: none; }
+.pl-chair { fill: var(--panel); stroke: var(--ink); stroke-width: 0.8; } .pl-sofa { fill: color-mix(in srgb, var(--c-hall) 60%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; }
+.pl-back { fill: var(--ink); opacity: 0.6; } .pl-head { fill: var(--ink); } .pl-tbl { fill: #b48a5a; stroke: var(--ink); stroke-width: 0.6; }
+.pl-cam { fill: var(--tech); } .pl-arc { fill: none; stroke: var(--ink); stroke-width: 1; }
+.pl-flat { fill: color-mix(in srgb, var(--c-outdoor) 38%, var(--panel)); } .pl-rampc { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 8 3; }
+.sc-earth { fill: url(#earth); stroke: var(--muted); stroke-width: 1; } .sc-hatch { stroke: var(--muted); stroke-width: 0.6; opacity: 0.55; }
+.sc-tunnel { fill: var(--panel); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 3; }
+.sc-room { stroke-width: 0.6; }
+.sc-slab, .sc-wall { fill: var(--ink); } .sc-pipe { fill: var(--ink); }
+.sc-wire { stroke: var(--muted); stroke-width: 0.5; }
+.sc-fig { fill: var(--ink); stroke: var(--ink); stroke-width: 0; } .sc-figl { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-aud { fill: var(--muted); stroke: var(--muted); } .sc-perf { fill: var(--accent); stroke: var(--accent); }
+.sc-beam { stroke: none; } .sc-beamM { fill: #e2399a; opacity: 0.2; } .sc-beamA { fill: #f0a52a; opacity: 0.2; } .sc-beamW { fill: #f2d98a; opacity: 0.3; }
+.sc-bus { fill: color-mix(in srgb, var(--tech) 45%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; } .sc-car { fill: color-mix(in srgb, var(--muted) 40%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; }
+.sc-sight { stroke: var(--accent); stroke-width: 0.9; stroke-dasharray: 3 3; }
+.sc-dim { stroke: var(--ink); stroke-width: 0.8; } .sc-d { fill: var(--ink); } .sc-el { stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.sc-t { font-size: 10.5px; } .sc-tb { font-size: 12.5px; font-weight: 600; } .sc-ts { font-size: 9.2px; fill: var(--muted); } .sc-sm { font-size: 8.5px; }
+.sc-tier { fill: color-mix(in srgb, var(--c-hall) 45%, var(--panel)); stroke: var(--ink); stroke-width: 0.6; }
+.sc-girder { fill: var(--muted); } .sc-raise { fill: color-mix(in srgb, var(--c-support) 60%, var(--panel)); } .sc-ramp { fill: var(--muted); }
+.sc-seat { fill: none; stroke: var(--c-hall); stroke-width: 1.2; } .sc-far { opacity: 0.45; } .sc-thin { stroke-width: 1; }
+/* 입면도와 프레임: 재료 색은 낮밤 테마와 상관없이 실제 색에 가깝게 둔다 */
+.el-cladf { fill: #5b5e65; } .el-joint { stroke: #1c1e22; stroke-width: 0.7; fill: none; }
+.el-concf { fill: #bfbcb4; } .el-cjoint { stroke: #8f8c85; stroke-width: 0.6; fill: none; } .el-tie { fill: #8f8c85; }
+.el-clad { fill: url(#clad); stroke: #1c1e22; stroke-width: 0.6; } .el-conc { fill: url(#conc); stroke: #8f8c85; stroke-width: 0.6; }
+.el-frame { fill: #f6f5f1; stroke: #5d6068; stroke-width: 0.8; } .el-fold { stroke: #9a9da3; stroke-width: 0.8; }
+.el-glass { fill: #a9cbdb; stroke: #33424d; stroke-width: 0.6; } .el-glassd { fill: #56707e; stroke: #26323a; stroke-width: 0.6; } .el-span { fill: #1f2a34; stroke: #26323a; stroke-width: 0.6; }
+.el-led { fill: url(#ledg); } .el-tick, .el-void, .el-door { fill: #0c0e11; } .el-door { stroke: #6f7177; stroke-width: 0.6; } .el-col { fill: #3a3e45; }
+.el-mull { stroke: #22272d; stroke-width: 0.9; } .el-louv { stroke: #14161a; stroke-width: 1.8; } .el-edge { stroke: #14161a; stroke-width: 1.1; }
+.el-onair { fill: none; stroke: var(--accent); stroke-width: 1.4; } .el-far { opacity: 0.6; }
+.el-tw, .el-td { font-size: 8.6px; } .el-tw { fill: #f2f2ee; } .el-td { fill: #22262b; font-weight: 600; } .el-tb { font-size: 10.5px; font-weight: 700; }
+.el-tk { fill: #ffd9cf; font-family: var(--mono); font-size: 7.5px; }
+.hp-room { fill: color-mix(in srgb, var(--c-hall) 12%, var(--panel)); stroke: var(--ink); stroke-width: 2.6; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ul.plain { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+.decide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 860px) { .decide { grid-template-columns: 1fr; } }
+.decide article { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.decide .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.decide p { font-size: 14px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; color: var(--muted); }
+/* 상단 띠와 도면 머리 */
+.topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.tb-in { max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand span { font-family: var(--body); font-weight: 500; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.jump { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13.5px; }
+.jump a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.jump a:hover { border-bottom-color: var(--accent); }
+.tb-btns { margin-left: auto; display: flex; gap: 8px; }
+@media (max-width: 640px) { .jump { order: 3; flex: 0 0 100%; } .brand span { display: none; } .tb-in { padding: 6px 12px; gap: 2px 12px; } .tb-btns .ghost { padding: 4px 10px; } }
+.title .sub { color: var(--muted); font-size: 13px; max-width: none; }
+main section, .studio { scroll-margin-top: 64px; }
+@media (max-width: 640px) { main section, .studio { scroll-margin-top: 92px; } }
+.board-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.board-head .lybtn, .studio-head .lybtn { margin-left: auto; }
+.lybtn { white-space: nowrap; }
+.lybtn::before { content: ""; display: inline-block; width: 13px; height: 10px; border: 1.5px solid currentColor; border-left-width: 5px; border-radius: 1px; margin-right: 7px; vertical-align: -1px; }
+.lybtn[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.fig-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.fig-t small { font-family: var(--body); font-weight: 400; font-size: 13px; color: var(--muted); }
+
+/* 설명 레이어: 왼쪽에서 펼친다. 처음에는 닫혀 있다 */
+body { --lw: min(440px, 92vw); }
+body.ly-wide { --lw: min(820px, 96vw); }
+#layer { position: fixed; z-index: 40; left: 0; top: 0; bottom: 0; width: var(--lw); background: var(--panel); border-right: 1.5px solid var(--ink); box-shadow: 8px 0 28px rgba(0,0,0,0.2); display: flex; flex-direction: column; transform: translateX(-103%); visibility: hidden; transition: transform 0.22s ease, visibility 0s linear 0.22s; }
+body.ly-open #layer { transform: none; visibility: visible; transition: transform 0.22s ease, visibility 0s; }
+.ly-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1.5px solid var(--ink); }
+.ly-head strong { font-family: var(--display); font-size: 16.5px; flex: 1; min-width: 0; }
+.ly-head button { border: 1px solid var(--line); background: transparent; border-radius: 4px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.ly-head button:hover { border-color: var(--ink); }
+.ly-nav { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.ly-nav div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.ly-nav span { font-size: 11.5px; color: var(--muted); flex: 0 0 100%; }
+.ly-nav button { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 2px 10px; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.ly-nav button:hover { border-color: var(--ink); }
+.ly-nav button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ly-body { flex: 1; overflow-y: auto; padding: 16px 14px 48px; overscroll-behavior: contain; }
+.panel { display: flex; flex-direction: column; gap: 14px; }
+.panel[hidden] { display: none; }
+#layer p { max-width: none; font-size: 14px; }
+#layer .note { font-size: 13px; }
+#layer h3 { font-size: 15px; margin-top: 6px; }
+#layer table { min-width: 0; font-size: 13px; }
+#layer th, #layer td { padding: 6px 8px; }
+#layer th { white-space: normal; }
+#layer .moves, #layer .decide, #layer .two { grid-template-columns: 1fr; }
+#layer .moves article { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 14px 14px; }
+#layer .moves article:last-child { border-bottom: 0; }
+#layer .decide article h3, #layer .moves article h3 { margin-top: 0; }
+body.ly-wide #layer .decide, body.ly-wide #layer .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#layer details { border: 1px solid var(--line); background: var(--paper); }
+#layer summary { cursor: pointer; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+#layer details[open] summary { border-bottom: 1px solid var(--line); }
+#layer details > .tw { border: 0; }
+#layer details > .note { padding: 8px 12px 10px; border-top: 1px solid var(--line); }
+/* 넓은 화면에서는 도면이 레이어 오른쪽으로 비켜난다 */
+@media (min-width: 1240px) {
+  body.ly-open:not(.ly-wide) .sheet, body.ly-open:not(.ly-wide) .tb-in { margin-left: max(calc(var(--lw) + 20px), calc((100vw - 1180px) / 2)); margin-right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } #layer, body.ly-open #layer { transition: none; } }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="tb-in">
+  <a class="brand" href="#top">겸손방송국<span>설계안</span></a>
+  <nav class="jump" aria-label="도면 바로가기"><a href="#model">3D 모델</a><a href="#plans">평면도</a><a href="#section">단면 · 입면</a><a href="#studios">스튜디오</a></nav>
+  <div class="tb-btns">
+    <button class="ghost lybtn" data-layer="auto" aria-expanded="false">설명</button>
+    <button class="ghost" data-layer="p-zoning" aria-expanded="false">부가 자료</button>
+  </div>
+</div></div>
+
+<aside id="layer" aria-label="설명과 부가 자료">
+  <div class="ly-head"><strong id="lytitle"></strong><button id="lywide" aria-pressed="false">넓게</button><button id="lyclose">닫기</button></div>
+  <nav class="ly-nav" id="lynav" aria-label="레이어 내용">
+    <div><span>도면 설명</span><button data-layer="p-concept" aria-pressed="false">개념 · 3D</button><button data-layer="p-plans" aria-pressed="false">평면도</button><button data-layer="p-section" aria-pressed="false">단면 · 입면</button><button data-layer="p-s1" aria-pressed="false">스튜디오 1</button><button data-layer="p-s2" aria-pressed="false">스튜디오 2</button></div>
+    <div><span>부가 자료</span><button data-layer="p-zoning" aria-pressed="false">층 구성 · 동선</button><button data-layer="p-broadcast" aria-pressed="false">방송 기능</button><button data-layer="p-structure" aria-pressed="false">구조 · 설비 · 음향</button><button data-layer="p-parking" aria-pressed="false">주차</button><button data-layer="p-code" aria-pressed="false">법규 점검</button></div>
+  </nav>
+  <div class="ly-body" id="lybody">
+<div class="panel" id="p-concept" data-title="설계 개념 · 3D 모델" hidden>
+  <p class="lead-in">아현동 804-2 방송·공연 복합건물 설계안입니다. 무대형 스튜디오 두 곳을 2개 층 높이로 만들어 위아래로 쌓고, 신촌로 쪽은 아랫부분을 막은 벽에 띠창 두 줄을 낸 높이 17.5m 랜턴으로 드러냈습니다. 라디오 스튜디오는 맨 위 7층에 올렸습니다. 외관은 짙은 금속 패널 몸체에 흰 액자 프레임 둘(랜턴과 7층)을 얹고 콘크리트 기단으로 받쳤습니다. 방문객은 지하 1층부터 지상 3층까지만, 직원과 출연자는 따로 난 문과 승강기로 다닙니다.</p>
+  <h3>3D 모델 보는 법</h3>
+  <p class="note">끌어서 돌리고, 휠이나 두 손가락으로 확대합니다. 오른쪽 층 번호를 누르면 그 층만 잘라서 봅니다. 주변 건물이 가리면 3D 화면 위의 「주변 건물 끄기」를 누릅니다. 사람 모형은 머리, 몸통, 팔, 다리를 따로 만든 1.6~1.8m 크기입니다(머리끝 높이).</p>
+  <h3>설계 개념</h3>
+  <div class="moves">
+    <article><span class="k">A · 쌓은 랜턴</span><h3>두 무대를 쌓고, 흰 액자 안에 띠창 두 줄만 낸다</h3>
+      <p>스튜디오 1(지하 1층 + 지상 1층, 높이 9.0m) 위에 스튜디오 2(지상 2층 + 3층, 높이 8.5m)를 올립니다. 신촌로 쪽 벽은 무대와 객석 높이를 막고, 지상 1층과 3층 높이에만 폭 12.5m 띠창을 냅니다(높이 1.9m와 3.4m). 두 띠창 사이는 뒤가 막힌 벽인 스팬드럴 유리이고, 그 위에 LED 미디어 월을 달아 안의 공연을 밖으로 중계합니다. 이 전체를 흰 프레임 하나로 둘러 한 장의 액자로 보이게 했습니다. 북향이라 직사광이 방송 조명과 부딪히지 않습니다.</p></article>
+    <article><span class="k">B · 두 가지 객석</span><h3>내려다보는 객석, 올려다보는 객석</h3>
+      <p>스튜디오 1은 8단 계단식 116석이 높이 1.0m 무대를 내려다봅니다. 단은 뒤로 갈수록 높아집니다. 스튜디오 2는 평바닥 96석이 높이 1.2m 무대를 올려다보고, 의자를 무대 밑에 넣으면 스탠딩이나 세트 촬영장이 됩니다. 두 무대 모두 15명이 소파와 의자에 앉아 진행할 수 있는 깊이 5m입니다.</p></article>
+    <article><span class="k">C · 층으로 나눈 동선</span><h3>방문객은 3층까지, 직원은 다른 문으로</h3>
+      <p>지하 1층부터 지상 3층까지는 공연장, 굿즈 숍, 음식점이 있는 방문객 층입니다. 방문객 승강기는 지하 2층에서 지상 3층까지만 다닙니다. 직원과 출연자는 남쪽 뒷마당의 전용 문과, 건물 남쪽 끝에 모은 코어의 승강기를 씁니다. 4~6층 사무실은 신촌로 쪽을 4m 물려 랜턴 지붕을 테라스로 쓰고, 7층 라디오 층이 다시 앞으로 나와 그 위를 덮습니다. 7층은 두 번째 흰 액자로 둘러 모퉁이를 돌아 감쌉니다.</p></article>
+  </div>
+  <h3>관객이 겪는 순서</h3>
+  <ol class="seq">
+    <li>신촌로 보도에서 흰 액자 안의 띠창 두 줄로 두 스튜디오의 조명과 객석이 보이고, 그 사이 미디어 월이 공연을 중계합니다. 밤에는 띠창과 미디어 월이 빛납니다.</li>
+    <li>모퉁이 캐노피 아래 로비(신촌로 높이)로 들어가 검표대를 지납니다. 관객 문은 여기 하나뿐입니다.</li>
+    <li>방음 전실을 지나면 스튜디오 1의 가운데 통로 바닥에 섭니다. 머리 위로 천장이 9m 열리고, 양옆으로 객석이 올라갑니다.</li>
+    <li>자리에 앉으면 폭 9m LED 월과 무대가 아래로 보이고, 오른쪽 위 띠창으로 신촌로 건너편 건물과 하늘이 보입니다.</li>
+    <li>스튜디오 2 공연은 방문객 승강기로 2층 포이어에 내려 들어갑니다. 평바닥에서 무대를 올려다봅니다.</li>
+    <li>공연 뒤에는 1층 굿즈 숍과 3층 음식점에서 유리 너머로 스튜디오를 내려다봅니다.</li>
+  </ol>
+</div>
+
+<div class="panel" id="p-plans" data-title="층별 평면도" hidden>
+  <p>좌표는 대지 남서 모서리가 원점이고 미터 단위입니다. 검은 네모는 기둥, 붉은 일점쇄선 A–A′과 B–B′은 단면도의 자르는 선입니다.</p>
+  <h3 id="proomsT"></h3>
+  <p id="psub" class="note"></p>
+  <div class="tw"><table id="rooms"><thead><tr><th>실</th><th class="num">면적</th><th>설계 메모</th></tr></thead><tbody></tbody></table></div>
+</div>
+
+<div class="panel" id="p-section" data-title="단면도와 입면도" hidden>
+  <p>두 스튜디오가 2개 층씩 차지하며 쌓인 모습과, 그 옆으로 방문객 층과 직원 층이 나뉘는 모습을 보여 줍니다. 신촌로 쪽 입면도와 외관 구성표도 함께 봅니다.</p>
+  <h3>B–B′ 동서 단면</h3>
+  <p class="note">왼쪽이 서쪽입니다. 무대는 서쪽 끝에 있고 객석은 동쪽으로 올라갑니다. 스튜디오 1의 뒤쪽 두 단과 뒤 통로는 화장실과 방음 전실 위에 얹혀 로비 벽까지 닿습니다. 1층 굿즈 숍과 3층 스튜디오 뷰 다이닝의 유리가 스튜디오를 내려다봅니다.</p>
+  <h3>A–A′ 남북 단면</h3>
+  <p class="note">오른쪽이 신촌로입니다. 무대와 LED 월이 정면으로 보입니다. 남쪽 도로는 신촌로보다 5.5m 높아서, 지상 1층이 뒷마당 높이입니다. 랜턴은 아랫부분이 막힌 벽이고 띠창 두 줄만 유리입니다. 벽 밖으로 내민 흰 네모가 프레임 부재입니다. 4~6층은 4.0m 물러나 있고 7층이 그 위를 덮습니다. 자르는 선이 남쪽에서 비상계단을 지납니다. 신촌로 아래 점선 상자는 지하철 2호선의 추정 위치입니다.</p>
+  <h3>신촌로 쪽 입면도</h3>
+  <p class="note">왼쪽이 동쪽(모퉁이 출입구)입니다. 아래 흰 액자가 랜턴이고 위 흰 액자가 7층 라디오 층입니다. 그 사이 4~6층 유리벽은 4.0m 뒤로 물러나 있어 흐리게 그렸습니다. 모퉁이 사선 면은 정면에서 비스듬히 보이는 폭으로 그렸습니다.</p>
+  <h3>외관 구성</h3>
+  <div class="tw"><table>
+    <thead><tr><th>요소</th><th>자리</th><th>재료와 치수</th><th>하는 일</th></tr></thead>
+    <tbody>
+      <tr><td>몸체</td><td>코어, 4~6층 층 띠, 남·서·동쪽 벽, 파라펫</td><td>짙은 회색 금속 패널, 가로 3.0 × 세로 1.2m 줄눈</td><td>사무실과 코어를 배경으로 물러나게 함</td></tr>
+      <tr><td>랜턴 액자</td><td>신촌로 쪽 EL 5.1~17.8m, 폭 14.3m</td><td>흰 프레임. 부재 굵기 0.9m, 벽에서 0.6m 내밈. 아래 부재만 0.9m 내밈</td><td>띠창 두 줄과 LED 미디어 월을 한 장면으로 묶음. 아래 부재는 입장 대기 줄 위 차양</td></tr>
+      <tr><td>7층 액자</td><td>EL 28.5~33.3m(그 위 옥상 바닥 EL 33.8m까지는 패널 띠), 신촌로에서 모퉁이 사선을 돌아 동쪽 면까지</td><td>흰 프레임. 부재 굵기 0.9m, 벽에서 0.6m 내밈</td><td>라디오 층을 밖에서 알아보게 함. 밤에는 안쪽 테두리에 따뜻한 빛 선</td></tr>
+      <tr><td>기단</td><td>신촌로 쪽 EL 0~5.1m. 남쪽은 지상 1층 (EL 5.5~9.0m)</td><td>노출 콘크리트, 거푸집 줄눈 2.0 × 1.2m</td><td>땅에 닿는 층을 단단하게 함. 차량 돌진과 파손에 버팀</td></tr>
+      <tr><td>액자 안 유리</td><td>랜턴, 7층</td><td>띠창은 밝은 유리 두 겹. 띠창 사이는 불투명 스팬드럴 유리</td><td>밖에서는 유리 한 면으로 보이지만 스팬드럴 뒤는 막힌 벽</td></tr>
+      <tr><td>수평 루버</td><td>두 액자의 유리 윗부분</td><td>짙은 금속 날 세 줄, 간격 0.35m, 깊이 0.4m</td><td>사진의 수평선을 가져옴. 랜턴에서는 스튜디오 2의 조명 그리드 높이를 가림</td></tr>
+      <tr><td>모퉁이 탑</td><td>북동 모퉁이 EL 4.3~30.0m</td><td>층마다 패널 띠와 짙은 유리 창 띠가 번갈아 올라감</td><td>방문객 층과 사무실에 창을 주면서 몸체처럼 어둡게 함</td></tr>
+      <tr><td>밝은 패널</td><td>남쪽 비상계단 창 옆, 동쪽 공용 계단 창 사이</td><td>밝은 회색 패널, 세로로 길게</td><td>사진의 옆벽처럼 세로 창에 밝은 패널을 붙임</td></tr>
+      <tr><td>남쪽 작은 액자</td><td>지상 2~3층 내민 부분 (대기실, 어린이집)</td><td>흰 프레임, 굵기 0.5m</td><td>뒷마당 쪽 입면도 같은 방식으로 맞춤</td></tr>
+      <tr><td>온에어 표시</td><td>랜턴 액자 안쪽 테두리, 기단 윗단, 모퉁이</td><td>붉은 선, 전광 띠 (EL 4.3~5.0m), 수직 비콘</td><td>녹화 중임을 거리에서 알림</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="panel" id="p-s1" data-title="스튜디오 1 · 계단식 116석" hidden>
+  <p>두 곳 모두 기둥 없는 한 공간입니다. 스튜디오 1은 후면 통로 서쪽 끝에 무대 높이 대기 자리가 있고, 스튜디오 2는 2층 복도의 무대 남쪽 문에서 계단 7단으로 무대에 오릅니다. 붉은 점선은 객석에서 무대를 보는 시선입니다.</p>
+  <div class="tw"><table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>관람실</td><td>15.5 × 12.5m, 193.75㎡ (객석 밑 화장실과 전실 포함)</td></tr>
+          <tr><td>높이</td><td>9.0m (1층 층고를 3.5m로 낮추면서 10.5m에서 줄임). 큰보(트러스) 밑 7.1m, 조명 그리드 6.5m (무대 바닥에서 5.5m)</td></tr>
+          <tr><td>무대</td><td>5.0 × 12.5m, 62.5㎡. 객석 바닥보다 1.0m 높음</td></tr>
+          <tr><td>무대 세트</td><td>반원 배치 15석 (소파 9, 의자 6)과 낮은 탁자 3개. 세트 뒤로 폭 1.8m 통로가 남음</td></tr>
+          <tr><td>LED 월</td><td>9.0 × 4.6m</td></tr>
+          <tr><td>객석</td><td>8단, 한 줄 15석(남쪽 8 + 북쪽 7). 맨 앞줄은 통로 쪽 네 자리를 비워 휠체어석 2자리(0.9 × 1.3m)를 두어 모두 116석 + 휠체어 2석. 로비에서 객석 밑 진입로로 단차 없이 닿음. 남쪽 벽에 0.8m 통로를 두고 북쪽은 벽까지 채움. 단 깊이 0.95m. 단 높이는 앞 0.32m에서 뒤 0.50m로 커지고, 맨 뒷단은 +2.97m</td></tr>
+          <tr><td>시선</td><td>모든 줄에서 무대 앞끝 바닥이 보임. 앞사람 머리 위 여유는 모든 줄 0.16~0.17m</td></tr>
+          <tr><td>관객 출입</td><td>로비 → 방음 전실 → 가운데 진입로(폭 1.2m, 평지)로 객석 앞까지 → 진입로 양옆 계단 통로(폭 0.8m)로 돌아 오름. 비상구는 신촌로 쪽 문(밖에서 열리지 않음)</td></tr>
+          <tr><td>신촌로 쪽 벽</td><td>보도에서 6.0m까지 막힌 이중벽. 그 위 지상 1층 높이에 폭 12.5m, 높이 1.9m 띠창</td></tr>
+          <tr><td>출연자 출입</td><td>게스트 대기실 1에서 후면 통로로 8m, 계단 6단을 올라 통로 서쪽 끝(무대 높이)에서 문 하나로 무대 남쪽 윙. 휠체어는 객석 앞 무대 리프트</td></tr>
+          <tr><td>장비 반입</td><td>장비 창고 → 연결 통로 → 후면 통로 → 객석 앞 장비 문. 문 안쪽 무대 리프트(1.3 × 1.4m)로 무대에 올림</td></tr>
+          <tr><td>카메라</td><td>객석 앞 좌우 2곳, 맨 뒷단 뒤 통로(폭 1.1m) 가운데 1곳</td></tr>
+        </tbody>
+      </table></div>
+  <p class="note">시선 여유는 보통 0.06m를 최소, 0.12m를 양호로 봅니다. 단 높이를 8단 모두 같게 하면(0.43m) 뒷줄이 0.09m에 그쳐서, 뒤로 갈수록 단이 높아지는 객석으로 했습니다. 맨 뒷단 +2.97m는 그 위 1층 복도 갤러리 밑에 머리 높이 2.2m를 남기는 높이입니다. 뒤쪽 단은 한 단이 0.5m라 통로에 단마다 디딤단 두세 개가 들어가고, 줄 앞에 난간이 필요할 수 있습니다.</p>
+  <p class="note">도면의 사람은 선 키 1.7m, 앉은 사람 머리끝 1.3m로 그렸습니다. 스튜디오 1에서 무대 앞 바닥에 앉은 관객의 머리끝은 무대 바닥(1.0m)보다 0.3m 높습니다.</p>
+</div>
+
+<div class="panel" id="p-s2" data-title="스튜디오 2 · 평면 96석" hidden>
+  <p>두 곳 모두 기둥 없는 한 공간입니다. 스튜디오 1은 후면 통로 서쪽 끝에 무대 높이 대기 자리가 있고, 스튜디오 2는 2층 복도의 무대 남쪽 문에서 계단 7단으로 무대에 오릅니다. 붉은 점선은 객석에서 무대를 보는 시선입니다.</p>
+  <div class="tw"><table>
+        <thead><tr><th>항목</th><th>값</th></tr></thead>
+        <tbody>
+          <tr><td>관람실</td><td>14.5 × 11.0m, 159.5㎡ (객석 뒤 스탠딩 띠 2.0m 포함)</td></tr>
+          <tr><td>높이</td><td>8.5m. 큰보 밑 7.3m, 조명 그리드 6.8m (무대 바닥에서 5.6m)</td></tr>
+          <tr><td>무대</td><td>5.0 × 11.0m, 55㎡. 객석 바닥보다 1.2m 높음</td></tr>
+          <tr><td>무대 세트</td><td>스튜디오 1과 같은 15석 반원 배치</td></tr>
+          <tr><td>휠체어석 · 무대 리프트</td><td>북쪽 옆 통로 앞쪽에 휠체어석 2자리(96석과 별도). 무대 남쪽 앞에 수직 리프트(1.3 × 1.4m, +1.2m)</td></tr>
+          <tr><td>LED 월</td><td>6.8 × 4.2m</td></tr>
+          <tr><td>객석</td><td>평바닥 8줄, 한 줄 12석, 96석(뒤 두 줄은 3층 스튜디오 뷰 다이닝 밑). 의자를 무대 밑에 넣으면 스탠딩 약 190명</td></tr>
+          <tr><td>시선</td><td>맨 뒷줄에서 앞사람 머리 위로 무대 바닥 +1.07m부터 보임. 좌석을 엇갈리면 +0.54m부터. 앉은 출연자의 얼굴(+1.2m)은 모든 자리에서 보이지만 여유는 0.13m뿐</td></tr>
+          <tr><td>관객 출입</td><td>방문객 승강기나 공용 계단 → 2층 포이어 → 방음 전실</td></tr>
+          <tr><td>출연자 출입</td><td>2층 출연자 대기실 → 복도 → 무대 남쪽 문(계단 7단) → 무대 남쪽 윙. 무대 뒤 방은 스튜디오 2 조정실</td></tr>
+          <tr><td>위에서 보기</td><td>3층 스튜디오 뷰 다이닝과 직원 복도의 창</td></tr>
+          <tr><td>신촌로 쪽 벽</td><td>무대와 객석 높이는 막힌 이중벽. 3층 높이에 폭 12.5m, 높이 3.4m 띠창</td></tr>
+          <tr><td>비상구</td><td>객석 남쪽 문 → 복도 → 비상계단</td></tr>
+        </tbody>
+      </table></div>
+  <p class="note">평바닥이라 뒷줄에서는 무대 바닥과 출연자의 발이 보이지 않습니다. 앉아서 진행하는 프로그램은 얼굴과 상반신이 보이지만, 춤처럼 발이 보여야 하는 공연은 스튜디오 1이 맞습니다.</p>
+  <p class="note">도면의 사람은 선 키 1.7m, 앉은 사람 머리끝 1.3m로 그렸습니다. 스튜디오 2의 무대 바닥은 1.2m라, 바닥에 앉은 관객의 머리끝이 무대 바닥보다 0.1m 높습니다.</p>
+</div>
+
+<div class="panel" id="p-zoning" data-title="층 구성과 동선" data-wide hidden>
+  <p>아래 네 층은 방문객 층, 위 네 층은 직원 층입니다. 위 네 층은 4층 제작·편집, 5층 사무실과 소회의실 3곳, 6층 대회의실과 사무실, 7층 라디오입니다. 4~6층은 신촌로 쪽을 4.0m 물렸습니다.</p>
+  <div class="tw"><table id="areas">
+    <thead><tr><th>층</th><th class="num">EL</th><th class="num">층고</th><th class="num">바닥면적</th><th>구역</th><th>주요 실</th></tr></thead><tbody></tbody>
+  </table></div>
+  <h3>누가 어디로 다니는가</h3>
+  <div class="tw"><table>
+    <thead><tr><th>사용자</th><th>들어오는 곳</th><th>승강기</th><th>가는 곳</th></tr></thead>
+    <tbody>
+      <tr><td>관객·방문객</td><td>신촌로 모퉁이 로비(지하 1층). 차로 오면 지하 2층 방문객 주차</td><td>방문객 승강기 (지하 2층~3층)</td><td>로비에서 스튜디오 1, 1층 굿즈 숍, 2층 포이어와 스튜디오 2, 3층 음식점</td></tr>
+      <tr><td>출연자·게스트</td><td>남쪽 뒷마당 직원·출연자 출입 홀(1층). 차로 오면 뒷마당 주차나 지하 3·4층</td><td>직원·출연자 승강기 (전 층)</td><td>지하 1층 후면 통로 → 게스트 대기실 1 → 후면 통로 서쪽 끝 계단 → 무대. 2층 복도 → 출연자 대기실(분장실·의상실) → 복도 → 무대 남쪽 문 → 무대. 7층 출연자 대기실 → 조정실 → 라디오 스튜디오</td></tr>
+      <tr><td>직원</td><td>출연자와 같음</td><td>직원·출연자 승강기</td><td>지하 1층 무대 조정실, 4층 제작·편집 사무실, 5~6층 사무실과 회의실, 7층 라디오. 건물 관리 6명은 1층 관리 사무소와 방재·감시실. 굿즈 숍 직원과 재고는 1층 창고 → 복도 → 직원 홀 → 숍의 직원 전용 문</td></tr>
+      <tr><td>어린이집</td><td>남쪽 뒷마당 출입 홀. 보호자 차는 뒷마당 주차</td><td>직원·출연자 승강기</td><td>3층 직원 홀에서 복도 8m를 지나 어린이집 문으로. 문 바로 옆이 비상계단 방화문</td></tr>
+      <tr><td>장비</td><td>1층 하역장 (남쪽 마당, 출입 홀 앞)</td><td>직원·출연자 승강기 (화물 겸용, 남쪽 문)</td><td>지하 1층 장비 전실 → 장비 창고 → 연결 통로 → 후면 통로 → 객석 앞 장비 문과 무대 리프트</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">코어는 건물 남쪽 끝에 모았습니다. 방문객 승강기는 코어 밖 북쪽에 따로 서서 로비 쪽으로만, 직원·출연자 승강기는 코어 안 직원 홀로만 문이 열립니다. 직원 홀은 카드 출입문 안쪽입니다. 공용 계단은 하나를 함께 쓰고, 지하 4층부터 7층까지 모든 층에서 북쪽 방화문 하나로만 드나듭니다(직원 홀 쪽 계단 문은 없음). 지하 1층~3층은 로비·숍·포이어·음식점으로, 4~6층은 사무실로, 7층은 북쪽 방으로 열리고, 지하 2~4층은 계단 복도를 거칩니다. 4층 위로 올라가는 계단참에는 출입 통제를 겁니다. 1층 출입 홀에서 직원 홀로는 복도를 거쳐 들어갑니다. 2층 직원 홀과 복도 동쪽 9m는 어린이집 보호자와 출연자가 함께 지나갑니다.</p>
+</div>
+
+<div class="panel" id="p-broadcast" data-title="방송 기능" data-wide hidden>
+  <p>주조정실 없이, 무대형 스튜디오는 스튜디오 1이 지하 1층 무대 조정실, 스튜디오 2가 2층 조정실에서, 라디오는 7층 조정실 두 곳에서 제작합니다. 조정실마다 바로 옆에 기계실이 있습니다.</p>
+  <div class="tw"><table>
+    <thead><tr><th>항목</th><th>설계 반영</th><th>위치</th></tr></thead>
+    <tbody>
+      <tr><td>무대 조정실</td><td>34.9㎡. 스튜디오 1 전용. 후면 통로를 건너면 스튜디오 1 무대 윙. 창은 없고 카메라 영상과 인터컴으로 받음</td><td>지하 1층, 무대 남쪽</td></tr>
+      <tr><td>스튜디오 2 조정실</td><td>28.8㎡. 무대 바로 뒤(게스트 대기실 2였던 방). 문은 복도 쪽 하나. 기계실 9.4㎡는 복도 건너 창고 안쪽. LED 월 뒤라 창은 없고 카메라 영상과 인터컴으로 받음</td><td>2층, 무대 뒤</td></tr>
+      <tr><td>무대장치 기계실</td><td>30.4㎡. 서버, 영상·음향 랙에 조명 딤머와 앰프 랙을 함께 둠. 조정실 바로 남쪽이고 문은 연결 통로 쪽. 항온항습, 이중 바닥, 천장과 벽 방수</td><td>지하 1층, 조정실 남쪽</td></tr>
+      <tr><td>라디오 스튜디오</td><td>두 곳 모두 76.8㎡(약 23.2평). 외창에서 0.6m 띄워 안쪽에 방음 유리벽을 한 겹 더 둔 이중창. 조정실 쪽과 복도 쪽 벽은 0.3m 띄운 이중벽이고 조정실 쪽 문과 창은 두 겹. 관객 없이 촬영하는 보이는 라디오. 복도 쪽 문 없이 각자의 조정실을 거쳐서만 들어감</td><td>7층 북쪽</td></tr>
+      <tr><td>라디오 조정실 1, 2</td><td>각 31.5㎡(4.2 × 7.5m). 두 스튜디오 사이 가운데에 나란히, 복도에 붙여 둠. 조정실마다 복도 문 하나, 자기 스튜디오로 가는 문과 창 하나, 북쪽 기계실로 가는 미닫이문 하나. 두 조정실 사이 벽에 창(길이 4.6m)이 있어 서로, 또 건너편 스튜디오까지 보임</td><td>7층</td></tr>
+      <tr><td>방송장비 기계실</td><td>29.4㎡(8.4 × 3.5m). 두 조정실 북쪽에 붙여 함께 씀. 조정실 쪽 미닫이문 둘로만 들어감. 북쪽 외벽은 창 없는 벽. 서버와 송출 랙</td><td>7층</td></tr>
+      <tr><td>라디오 출연자 대기실 1, 2</td><td>22.2㎡와 21.3㎡. 한 방을 둘로 나눠 스튜디오별로 씀. 각각 복도 문 하나이고 복도 건너편이 두 조정실 문. 서쪽 옆은 회의실 27.0㎡(10석)이고 복도 끝까지 넓혀 문이 복도 끝에 있음. 작가실과 제작 사무실은 없앰</td><td>7층</td></tr>
+      <tr><td>딤머·앰프실</td><td>따로 두지 않음. 스튜디오 1은 무대장치 기계실에, 스튜디오 2는 2층 스튜디오 2 기계실에 합침. 3층에 있던 방은 어린이집 부속 사무실로 바꿈</td><td>지하 1층, 2층</td></tr>
+      <tr><td>게스트 대기실</td><td>스튜디오 1은 25.2㎡, 후면 통로로 무대까지 8m. 스튜디오 2는 2층 남쪽 출연자 대기실 40.5㎡, 복도 건너 무대 남쪽 문. 대기실 안쪽에 분장실·의상실 18.8㎡(문은 대기실 쪽만), 그 북쪽 복도 쪽 칸은 서쪽이 창고 9.4㎡(문은 복도 쪽만), 동쪽이 스튜디오 2 기계실 9.4㎡(창고를 거쳐 미닫이문으로 들어감)</td><td>지하 1층, 2층</td></tr>
+      <tr><td>편집</td><td>제작·편집 사무실 안에 편집 자리 8석(벽 없음, 헤드폰 작업). 종합편집실과 녹음 부스는 두지 않음. 샤워실 딸린 숙직실이 같은 층</td><td>4층</td></tr>
+      <tr><td>신호 배선</td><td>코어 남서 귀퉁이의 전력·방송 통신 샤프트가 모든 층을 지남(물 배관은 남쪽 샤프트 띠로 분리). 지하 1층 기계실과 7층 기계실을 광 케이블로 이음</td><td>코어 남서 귀퉁이</td></tr>
+      <tr><td>하역</td><td>출입 홀 앞 하역장(1톤 트럭 1대)에서 보행로 3m를 지나 직원 홀 남쪽 문과 화물 겸용 승강기로. 중계차 자리는 두지 않음</td><td>1층 남쪽 마당</td></tr>
+      <tr><td>장비 승강기</td><td>직원·출연자 승강기가 화물 겸용(카 2.0 × 2.7m, 남쪽 문). LED 패널, 3m 트러스 기준</td><td>코어 남쪽</td></tr>
+      <tr><td>전원</td><td>전기실(전력 인입·수변전)과 발전기실은 지하 2층, 방송용 무정전 전원실은 바로 아래 지하 3층</td><td>지하 2층, 지하 3층</td></tr>
+      <tr><td>야외 방송</td><td>테라스 세션 무대와 방수 접속함</td><td>4층 랜턴 위 테라스</td></tr>
+      <tr><td>온에어 표시</td><td>랜턴 가운데 LED 미디어 월(9.5 × 3.6m), 랜턴 액자 안쪽을 도는 붉은 선과 녹화 표시등, 모퉁이 수직 비콘, 기단 윗단을 따라 모퉁이까지 도는 전광 띠</td><td>북쪽·모퉁이 입면</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="panel" id="p-structure" data-title="구조, 설비, 음향" data-wide hidden>
+  <p>기둥과 보로 짠 라멘조입니다. 스튜디오가 위아래로 같은 자리에 쌓여서, 기둥이 지하 4층부터 옥상까지 한 줄로 내려갑니다.</p>
+  <div class="two">
+    <div class="stack">
+      <h3>구조</h3>
+      <ul class="plain">
+        <li>기둥은 23개입니다. 남북 방향 골조 네 줄(x = 4.6, 9.25, 15.95, 20.1m)이 스튜디오 위 12.5m를 큰보로 건넙니다. 스튜디오 안에는 기둥이 없습니다.</li>
+<li>큰보는 철골 H형강(H-900×300×16×28, SM355)입니다. 슬래브 밑으로 0.9m 내려옵니다. 스튜디오 2 바닥(2층)을 받는 큰보만 춤 1.6m 철골 트러스로 합니다. H-900은 강도는 맞지만 고유진동수가 약 3.4Hz라 스탠딩 관객의 박자에 공진할 수 있어서입니다. 트러스 때문에 스튜디오 1의 큰보 밑 높이는 7.1m, 조명 그리드는 6.5m가 됩니다. 트러스는 1층 복도 위(남쪽 끝 1.5m)에서 하현재를 EL +7.8까지 꺾어 올려 복도 머리 위 2.3m를 지킵니다. 꺾지 않으면 복도 위가 1.6m가 됩니다. 트러스의 부재 단면과 진동 응답은 계산하지 않았습니다. 꺾인 끝 칸의 전단도 계산하지 않았습니다. 서·북·동쪽 외곽 기둥은 바깥 면을 외벽 바깥 면에 맞춰 안으로 0.15~0.25m 들였습니다. 남쪽 줄과 코어의 기둥은 샤프트·계단실 벽과 맞물려 기둥열 위에 그대로 두었습니다. 방문객 승강기 옆 기둥은 600각으로 줄여 두 승강로와 계단실 안치수 밖에 세웠는데, 축력으로는 800각이 필요했던 자리라 고강도 콘크리트나 철골 매입으로 풀어야 합니다(계산 전). 계단은 단 높이 0.18m 이하, 디딤판 0.26m로 층고마다 단 수를 달리했습니다. 층고 5.5m인 지하 1층은 두 번 돌아 오르고(32단), 3층과 7층의 공용 계단은 계단참을 1.24m로 줄여야 들어갑니다. 큰보가 닿는 기둥 8개는 철골을 심은 철골철근콘크리트(SRC) 기둥으로 해서 보와 강접합합니다. 7층 옥상 큰보는 0.9m 그대로 두고 7층 층고를 4.6m로 올려, 큰보 밑 3.55m 아래에 라디오 스튜디오 천장 3.15m가 들어갑니다.</li>
+        <li>기둥 크기는 개략 축력 계산으로 정했습니다. 스튜디오 남쪽 줄 가운데 3개는 900각, 바깥 모서리와 변의 가벼운 8개는 600각, 나머지 12개는 800각입니다. 평면도와 3D 모델의 기둥도 이 크기입니다.</li>
+        <li>가운데 두 줄(x = 9.25, 15.95m)은 지하 주차 차로 양옆에 맞춘 자리입니다. 그래서 전이 보가 없습니다.</li>
+        <li>경사로 곡선에 걸리는 자리에는 기둥을 두지 않고, 무대 뒷벽(x = 4.6m)을 벽보로 써서 그 구간을 받칩니다.</li>
+        <li>1층과 3층 복도는 스튜디오 쪽으로 1.5m 내민 갤러리입니다.</li>
+        <li>지상 2~3층 남서쪽 띠(폭 10.6m)는 보를 1.22m 내밀어 받칩니다. 북서 모퉁이 기둥은 모퉁이에서 3m 남쪽에 섭니다.</li>
+        <li>4~6층은 바닥판만 신촌로 쪽 4.0m를 비웁니다. 큰보와 앞줄 기둥은 그대로 지나가 7층을 받칩니다.</li>
+      </ul>
+<h3>기둥과 큰보 개략 계산</h3>
+      <div class="tw"><table>
+        <thead><tr><th>부재</th><th>크기</th><th>계수 하중</th><th>설계 강도 대비</th></tr></thead>
+        <tbody>
+          <tr><td>기둥 3개 · 스튜디오 남쪽 줄 가운데 (x = 9.25, 15.95, 20.1 · y = 15.1)</td><td>900 × 900</td><td>축력 8,000 ~ 9,190kN</td><td>48 ~ 56%</td></tr>
+          <tr><td>기둥 12개 · 그 밖의 골조 기둥</td><td>800 × 800</td><td>축력 2,140 ~ 5,940kN</td><td>16 ~ 46%</td></tr>
+          <tr><td>기둥 8개 · 바깥 모서리와 변</td><td>600 × 600</td><td>축력 1,840 ~ 3,660kN</td><td>25 ~ 50%</td></tr>
+          <tr><td>큰보 · 스튜디오 2 바닥을 받는 2층 보 (경간 12.5m, 부담 폭 5.7m)</td><td>춤 1.6m 철골 트러스 (진동 때문에 H-900에서 바꿈)</td><td>휨 2,500kN·m, 전단 800kN</td><td>부재 단면 미계산. H-900 기준으로는 휨 77%, 전단 29%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">제가 계획 단계 수준으로 계산한 값이고 구조계산서가 아닙니다. 가정: 고정하중 일반 층 8.5kPa(스튜디오는 뜬바닥과 무대 그리드로 +3.0, 주차·기계실 9.0, 옥상 7.5, 외벽 1.0kPa × 층고), 활하중 사무실 2.5 · 스튜디오와 로비, 음식점 5.0 · 어린이집 3.0 · 주차 3.0 · 옥상 2.0kPa, 하중 조합 1.2D + 1.6L, 활하중 저감 없음. 바닥은 가장 가까운 기둥이 받는 것으로 나눠 지하 3층 바닥부터 옥상까지 더했고, 지하층은 외벽에 가까운 부분을 지하 외벽 몫으로 뺐습니다. 기둥은 콘크리트 35MPa, 철근 SD500, 주근비 2%의 축강도만 보았습니다. 큰보는 단순보로 보았고 처짐은 활하중 11mm(경간의 1/1,160), 고정하중 26mm(솟음으로 상쇄)입니다. 지진과 바람, 기둥의 휨, 접합부, 기초와 지반, 스탠딩 공연 때의 바닥 진동은 계산하지 않았습니다. 구조 설계에서 확정해야 합니다.</p>
+            <h3>계단과 상하수도</h3>
+      <ul class="plain">
+        <li>공용 계단은 코어 안에, 비상계단은 직원 홀에서 화장실 두 칸 건너(x = 12.1~15.1m)에 있습니다. 비상계단은 지상 1층부터 7층까지 같은 자리이고 1층에서 뒷마당으로 나갑니다. 지하 1층은 신촌로로 바로 나가는 층이라 비상계단을 내리지 않았습니다.</li>
+        <li>수직 샤프트는 기둥 옆에 모았습니다. 남쪽 외벽 기둥 (15.95, 9.1)과 (20.1, 9.1) 사이의 샤프트 띠(깊이 1.6m)에 공조 덕트 샤프트(4.5㎡), 상하수도 샤프트(1.9㎡), 주방 배기 샤프트(1.6㎡)가 나란히 서고 2층부터 옥상까지 같은 자리입니다. 옥상 공조기 마당이 바로 위입니다. 직원 화장실 두 칸과 3층 주방이 이 띠의 북쪽에 붙습니다. 코어 남서 귀퉁이 샤프트(2.8㎡)는 전력·방송 통신 전용으로 쓰고 직원 홀에서 점검문으로 엽니다. 비상계단 서쪽의 작은 상하수도 샤프트는 3층 유아 화장실과 4층 샤워실이 씁니다. 2층 관객 화장실은 스튜디오 1 천장 선(x 20.1) 동쪽에만 두고 서쪽 1.0m는 물을 쓰지 않는 완충 공간으로 비웠습니다. 1층과 지하층의 샤프트, 지하 주차장 급·배기 통로, 2층 관객 화장실 배관이 1층을 지나는 자리는 아직 도면에 넣지 않았습니다.</li>
+        <li>방송·전력 배선은 따로 두던 샤프트(7.1㎡)를 없애고, 코어 남서 귀퉁이 샤프트(0.8 × 3.5m)에 모았습니다. 상하수도는 남쪽 샤프트 띠로 따로 뺐습니다.</li>
+        <li>코어는 남쪽 끝 깊이 6.0m에 모여 있습니다(48.6㎡). 코어가 남동쪽에 치우쳐 있어 코어 벽만으로는 건물이 비틀리므로 전단벽 두 장을 더합니다(평면도의 굵은 붉은 선). 서쪽 외벽(x 1.0, y 9.1~24.6)은 지하 4층부터 7층까지 철근콘크리트 전단벽으로 하고, 스튜디오 무대 뒷벽(x 4.6, y 15.1~27.6)은 지하 1층부터 3층까지 전단벽으로 씁니다. 남쪽 도로가 5.5m 높아 생기는 편토압은 지하 네 개 층 바닥판을 격막으로 써서 북쪽 외벽과 기초로 넘기는 것을 전제로 합니다. 벽 두께와 배근, 지진력과 토압 계산은 하지 않았습니다. 코어 북쪽 방문객 공간(7.6 × 12.5m)은 안에 기둥이 없습니다.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>실별 음향 목표</h3>
+      <div class="tw"><table>
+        <thead><tr><th>실</th><th class="num">소음 기준</th><th class="num">잔향</th><th>구조</th></tr></thead>
+        <tbody>
+          <tr><td>스튜디오 1</td><td class="num">NC-20~25</td><td class="num">0.8~1.0초</td><td>박스 인 박스, 뜬바닥, 흡음 커튼으로 가변</td></tr>
+          <tr><td>스튜디오 2</td><td class="num">NC-20~25</td><td class="num">0.6~0.8초</td><td>박스 인 박스, 스튜디오 1 천장 위 이중 바닥</td></tr>
+          <tr><td>라디오 스튜디오</td><td class="num">NC-15</td><td class="num">0.3초</td><td>박스 인 박스, 조정실 경유 출입, 외창은 공기층 0.6m를 띄운 이중창, 조정실·복도 쪽은 0.3m 띄운 이중벽</td></tr>
+          <tr><td>조정실</td><td class="num">NC-20~25</td><td class="num">0.3~0.4초</td><td>이중 관찰창</td></tr>
+          <tr><td>기계실·장비실</td><td class="num">NC-40</td><td class="num">해당 없음</td><td>항온항습, 이중 바닥</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="plain">
+        <li>스튜디오 2가 스튜디오 1 바로 위에 있습니다. 두 곳을 같은 시간에 쓰려면 사이 바닥을 이중으로 띄워야 하고, 그 두께가 층고 여유를 줄입니다.</li>
+        <li>라디오 스튜디오는 7층에 있어 신촌로 소음과 지하철 진동에서 가장 멀고, 사무실 세 개 층이 스튜디오 2와의 사이를 막아 줍니다. 대신 옥상 설비 바로 아래입니다. 옥상으로 올린 공조기는 화장실·비상계단 위(남쪽)에 모아 스튜디오 바로 위를 피했고, 방진 받침과 방음 스크린을 둡니다. 스튜디오 위는 옥상녹화로 덮습니다. 공조기 소음이 7층 조정실·스튜디오의 허용 소음을 넘지 않는지는 음향 설계에서 확인해야 합니다.</li>
+        <li>4층 랜턴 위 테라스는 스튜디오 2의 지붕입니다. 사람이 걷고 야외 공연을 하려면 테라스 바닥을 띄워야 합니다.</li>
+        <li>스튜디오 1 무대 뒷벽은 차량 경사로와 맞닿습니다. 구조를 끊고 이중벽으로 합니다.</li>
+        <li>신촌로 쪽 띠창은 바깥 유리와 안쪽 유리 사이에 0.6m 공기층을 둡니다. 막힌 부분은 바깥벽과 안쪽 방음벽의 이중벽입니다.</li>
+        <li>수치는 음향 설계에서 확정할 목표치입니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>신촌로 쪽 벽의 파손과 침입 방지</h3>
+  <div class="tw"><table>
+    <thead><tr><th>막는 것</th><th>대책</th><th>상태</th></tr></thead>
+    <tbody>
+      <tr><td>보도에서 던지거나 두드려 깨기</td><td>공연장 아랫부분을 막힌 벽으로 바꿈. 띠창 밑단이 신촌로 보도에서 6.0m와 13.5m 높이라 손과 도구가 닿지 않음</td><td>도면과 3D에 반영</td></tr>
+      <tr><td>차량 돌진</td><td>아랫부분 5.1m는 노출 콘크리트 기단이고 그 위 0.9m는 프레임 아래 부재. 보도 쪽에 볼라드를 1.5m 간격으로 세움</td><td>3D에 반영. 볼라드 규격은 미정</td></tr>
+      <tr><td>유리 한 장이 깨졌을 때</td><td>띠창은 바깥 유리와 안쪽 유리 두 겹(공기층 0.6m). 바깥이 깨져도 스튜디오는 닫혀 있고 방송이 이어짐</td><td>도면에 반영</td></tr>
+      <tr><td>유리 자체의 강도</td><td>띠창과 모퉁이 로비 유리를 접합유리로. 깨져도 필름층이 붙들어 구멍이 나지 않음</td><td>권장. 방범 등급은 미정</td></tr>
+      <tr><td>지면 높이의 유리 (모퉁이 로비)</td><td>신촌로 쪽 로비 창은 0.9m 콘크리트 턱 위에 올림. 동쪽 면의 기단은 콘크리트로 막음. 영업 뒤에는 유리 안쪽 셔터를 내림</td><td>턱과 동쪽 기단은 3D에 반영. 셔터는 권장</td></tr>
+      <tr><td>침입 알아채기</td><td>유리 파손 감지기, 랜턴 앞 CCTV, 야간 조명</td><td>권장</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">막힌 벽 때문에 거리에서 무대가 직접 보이지 않게 된 것은 두 띠창 사이의 LED 미디어 월로 메웠습니다. 북동 모퉁이 탑은 층마다 패널 띠를 넣어 유리 면적을 줄이고, 지면 높이는 신촌로 쪽 로비 창과 모퉁이 출입구만 유리로 둡니다.</p>
+  <h3>천장 마감과 천장 속 설비</h3>
+  <p>사무실·복도·대기실 같은 방은 슬래브 밑에 설비 공간(0.7~0.9m)을 두고 600각 흡음 천장판으로 마감합니다. 천장에는 매립 조명, 급기·환기 디퓨저, 스프링클러 헤드, 화재 감지기가 들어갑니다. 주차장과 기계실은 천장을 마감하지 않고 덕트, 소화 배관, 케이블 트레이를 드러냅니다.</p>
+  <div class="tw"><table><thead><tr><th>구역</th><th class="num">층고</th><th class="num">천장 높이</th><th>천장</th></tr></thead><tbody>
+    <tr><td>4~6층 사무실·복도</td><td class="num">3.9m</td><td class="num">2.7m</td><td>흡음 천장판, 천장 속 0.9m</td></tr>
+    <tr><td>7층 조정실·대기실·복도</td><td class="num">4.6m</td><td class="num">3.0m</td><td>흡음 천장판. 옥상 큰보 밑 3.55m</td></tr>
+    <tr><td>7층 라디오 스튜디오</td><td class="num">4.6m</td><td class="num">3.15m</td><td>어두운 흡음 마감. 조명 파이프 그리드 2.95m. 옥상 큰보 밑 3.55m와 천장 사이 0.4m에 방진 천장과 설비</td></tr>
+    <tr><td>3층 음식점·어린이집</td><td class="num">4.5m</td><td class="num">3.0m</td><td>흡음 천장판</td></tr>
+    <tr><td>2층 포이어·대기실</td><td class="num">4.0m</td><td class="num">2.8m</td><td>흡음 천장판</td></tr>
+    <tr><td>1층 숍·사무소</td><td class="num">3.5m</td><td class="num">2.5m</td><td>흡음 천장판, 천장 속 0.7m</td></tr>
+    <tr><td>지하 1층 로비·후면 통로</td><td class="num">5.5m</td><td class="num">3.0m</td><td>흡음 천장판</td></tr>
+    <tr><td>지하 2~4층 주차장·기계실</td><td class="num">3.5m</td><td class="num">큰보 밑 2.4m, 그 밖 3.2m</td><td>노출. 덕트 없이 유인 팬으로 환기. 스프링클러 주관은 보 옆으로</td></tr>
+  </tbody></table></div>
+  <p class="note">라디오 스튜디오는 천장 속이 0.4m뿐이라 공조 덕트를 벽 쪽으로 돌리거나 보 사이에 넣어야 합니다. 천장 높이와 설비 배치는 계획 수준의 값이고, 설비 설계에서 덕트 크기와 보 춤을 맞춰 확정해야 합니다.</p>
+</div>
+
+<div class="panel" id="p-parking" data-title="주차와 경사로" data-wide hidden>
+  <p>평지 3m를 들어온 뒤 내려가라는 조건을 넣으면, 지침의 폭 3.6m 직선 띠만으로는 한 층 3.5m를 법정 경사 안에서 내려갈 수 없습니다. 직선 뒤에 곡선을 잇는 경사로입니다. 지상 1층 뒷마당에는 남쪽 도로에서 들어오는 주차 5대를 따로 두었습니다.</p>
+  <div class="two">
+    <div class="stack">
+      <h3>경사로</h3>
+      <ul class="plain">
+        <li>지하 1층 → 2층: 신촌로에서 평지 3.0m, 직선 12.4m를 16.6%로, 남서쪽 곡선을 13.5%로 내려갑니다.</li>
+        <li>지하 2층 → 3층 → 4층: 북서쪽 곡선, 직선 6.8m, 남서쪽 곡선을 이은 중심선 28.2m를 12.4%로 내려갑니다.</li>
+        <li>곡선의 안쪽 반지름은 5.0m입니다. 남서쪽 곡선은 1.0m 일찍 돌기 시작하고 바깥 변을 건물 모서리 쪽으로 넓혀, 차로 폭이 3.6m(들머리)에서 5.3m(가운데), 4.2m(날머리)가 됩니다. 기울어진 남쪽 벽과는 0.4m 넘게 떨어집니다.</li>
+        <li>대형 승용차(5.0 × 1.9m)가 곡선을 돌아 주차 통로로 꺾을 때 벽·기둥·주차 칸과의 최소 여유는 0.05m에서 0.59m로 늘었습니다. 제가 한 궤적 계산이고, 중형(4.7 × 1.8m)은 0.22m에서 0.77m입니다.</li>
+        <li>1차로를 오가며 쓰므로 신호등과 반사경이 필요합니다. 전체 대수가 50대 미만일 때만 허용되는 방식입니다.</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h3>주차 대수</h3>
+      <div class="tw"><table id="park">
+        <thead><tr><th>층</th><th>쓰는 사람</th><th class="num">대수</th><th>비고</th></tr></thead><tbody></tbody>
+      </table></div>
+    </div>
+  </div>
+  <p class="note">일반 구획 35대(지하 30, 뒷마당 5)에 경형 전용 4대를 더해 39대이고 모두 자주식입니다. 지하 4층 북서쪽은 위층 경사로 밑이라 높이가 1.95~2.5m뿐이어서 주차 칸 2개를 없앴습니다. 경형 전용 구획은 전체 구획 수의 10%까지 법정 대수로 인정되므로(주차장법 시행령 별표 1 비고 12) 4대 가운데 3대만 인정되어 법정 대수로는 38대이고, 제가 추정한 법정 대수 38대와 같습니다(여유 없음). 경형 구획은 지하 2·3층 북서 곡선 경사로 안쪽에 2.0 × 3.6m로 넣었습니다. 일반 구획(2.5 × 5.0m)은 곡선에 걸려 들어가지 않던 자리입니다. 법정 대수 추정은 용도별 기준(공연장·업무·방송국 100㎡당 1대, 음식점 134㎡당 1대, 어린이집 200㎡당 1대)을 제가 적용한 값이라, 실제 필요 대수는 구청에 먼저 확인해야 합니다. 뒷마당은 폭 6m 차로를 대지 안에 두는 배치입니다. 도로를 차로로 삼아 구획으로 바로 들어가는 배치는 총 주차대수 8대 이하인 주차장에만 허용되어(주차장법 시행규칙 제11조 제5항) 쓰지 않았습니다.</p>
+</div>
+
+<div class="panel" id="p-code" data-title="법규 점검" data-wide hidden>
+  <p>지침의 계산식에 이 설계안의 면적을 넣은 결과입니다. 면적은 모두 도면 좌표에서 계산했습니다.</p>
+  <div class="tw"><table id="legal"><thead><tr><th>점검 항목</th><th>계산</th><th class="num">결과</th><th>기준</th><th></th></tr></thead><tbody></tbody></table></div>
+  <p class="note">건폐율 여유는 0.95㎡, 용적률 여유는 7.48㎡입니다. 방음벽이 두꺼워지거나 외벽선이 바뀌면 넘을 수 있으므로, 4~6층을 물린 깊이(지금 4.0m)로 조정합니다. 1층 권장용도 비율 58.2%는 관리 사무소와 방재·감시실(56.4㎡)을 업무시설로 본 값이고, 인정되지 않으면 39.5%입니다. 두 계단 출입구 사이 12.6m는 평면 최대 대각선(30.9m)의 1/2인 15.5m에는 못 미치고, 스프링클러를 설치할 때 적용되는 1/3인 10.3m는 넘습니다. 이 건물은 스프링클러를 설치한다고 가정했습니다. 직통계단이 2개 필요한 층인지, 1/3 완화를 받을 수 있는지는 건축사 확인이 필요합니다. 신촌로 전면 인센티브(30.2%p)는 지침의 전면 길이 13.1m를 그대로 썼습니다. 인센티브 배점표, 신촌로 차량 진입, 대지 높이 차는 지침의 미확정 사항 그대로입니다. 흰 프레임은 벽에서 0.6m(랜턴 아래 부재는 0.9m) 내민 부재입니다. 처마나 차양처럼 1m 미만으로 내민 것으로 보아 건축면적에 넣지 않았습니다. 이 판단이 달라지면 건폐율 여유 0.95㎡를 넘으므로 프레임 깊이를 줄여야 합니다.</p>
+  <h3>그 밖의 법규 항목</h3>
+  <p>아래는 도면 수치를 일반적인 기준에 대어 본 것입니다. 법령 원문과 서울시·마포구 조례, 지구단위계획 지침을 조회해 확인한 것은 아니므로 건축사 검토가 필요합니다.</p>
+  <div class="tw"><table><thead><tr><th>항목</th><th>이 설계안</th><th>기준과 판단</th><th></th></tr></thead><tbody>
+    <tr><td>정북 방향 일조 사선</td><td>준주거지역</td><td>전용·일반주거지역에만 적용되어 해당 없음. 다만 남쪽 인접 대지가 주거지역이면 그쪽 기준을 확인</td><td><span class="pill ok">해당 없음</span></td></tr>
+    <tr><td>높이</td><td>33.8m (신촌로 지면 기준)</td><td>지침 한도 60m 이하. 남쪽 도로가 5.5m 높아 지표면 산정 방법에 따라 값이 달라짐</td><td><span class="pill ok">충족</span></td></tr>
+    <tr><td>조경</td><td>지상 62.2㎡(서쪽·동쪽 대지 경계 띠, 뒷마당 창 밑) + 옥상녹화 100㎡</td><td>대지의 15%는 121.8㎡. 옥상은 2/3만, 필요 면적의 절반(60.9㎡)까지 인정된다고 보면 합계 123.2㎡로 여유 1.3㎡. 지상 띠의 폭이 1.0~1.7m라 조경으로 인정되는 최소 폭을 확인</td><td><span class="pill ask">확인 필요</span></td></tr>
+    <tr><td>비상용 승강기</td><td>최상층 바닥 29.2m, 7층 윗부분(EL 31~33.8m)과 옥탑이 31m 초과</td><td>높이 31m를 넘는 건축물에 필요. 7층 층고를 4.6m로 올리면서 7층 윗부분도 31m를 넘게 됐다. 31m를 넘는 층의 바닥면적이 작으면 면제되는 조항이 있는 것으로 기억하나(7층 473.5㎡) 조문을 확인하지 못했다. 직원·출연자 승강기를 비상용 겸용으로 할지 확인</td><td><span class="pill ask">확인 필요</span></td></tr>
+    <tr><td>지하 3·4층 계단</td><td>공용 계단 1곳, 계단 복도를 거쳐 들어감</td><td>지하 3층 이하로 통하는 직통계단은 특별피난계단(부속실·제연)이 원칙. 계단 복도를 부속실로 인정받을 수 있는지, 지하 주차층 직통계단 수를 확인</td><td><span class="pill ask">확인 필요</span></td></tr>
+    <tr><td>1층 비상계단 출구</td><td>계단참 서쪽 방화문 → 피난 통로(폭 1.2m, 6m) → 뒷마당</td><td>계단에서 다른 방을 거치지 않고 바깥으로 나감. 복도 쪽 방화문도 따로 있음</td><td><span class="pill ok">충족</span></td></tr>
+    <tr><td>장애인 주차</td><td>지하 2층 2칸(폭 3.3m), 방문객 승강기 전실 문 양옆</td><td>주차 39대의 3%면 2칸</td><td><span class="pill ok">충족</span></td></tr>
+    <tr><td>승용 승강기</td><td>직원·출연자 1대, 방문객 1대(지하 2층~지상 3층)</td><td>6층 이상, 연면적 2,000㎡ 이상이라 설치 대상. 대수는 용도와 6층 이상 거실 면적으로 산정</td><td><span class="pill ask">확인 필요</span></td></tr>
+  </tbody></table></div>
+  <h3>공개공지</h3>
+  <p>공개공지는 준주거지역에서 문화 및 집회·판매·업무·숙박시설 등으로 쓰는 바닥면적 합계가 5,000㎡ 이상인 건축물에 의무입니다(건축법 제43조, 시행령 제27조의2). 이 건물의 지상 연면적(용적률 산정)은 2,835.6㎡이고, 지하 주차장을 더한 전체도 5,412.1㎡ 가운데 주차장이 1,579.9㎡라 대상 용도 면적은 5,000㎡에 못 미칩니다. 주용도인 방송국(방송통신시설)은 대상 용도에 들어 있지 않습니다. 따라서 의무 대상이 아닌 것으로 봅니다. 다만 용도 분류와 면적 산입 범위는 허가권자 해석에 따르므로 건축사와 구청 확인이 필요하고, 대상으로 보면 서울시 조례 기준으로 대지면적의 5%(약 40.6㎡)를 두어야 합니다.</p>
+  <h3>옥상 태양광</h3>
+  <p>패널은 정남향으로 15° 기울였습니다. 서울(북위 37.5°)의 연간 최적 기울기는 30° 안팎이지만, 줄 간격이 0.3m뿐이라 30°로 세우면 겨울에 앞줄 그림자가 뒷줄을 덮습니다. 15°는 최적 대비 발전량이 3% 안팎 줄어드는 대신 그림자와 바람 하중이 작습니다. 줄 간격과 기울기는 발전량 계산으로 확정해야 합니다.</p>
+</div>
+  </div>
+</aside>
+
+<main class="sheet" id="top">
+
+<header class="title">
+  <div class="title-row"><h1>겸손방송국</h1><span class="eyebrow">아현동 804-2 방송·공연 복합건물 · 설계안 · 2026-12-30</span></div>
+  <dl class="tblock">
+    <div><dt>대지면적</dt><dd>812.3㎡</dd><small>준주거지역</small></div>
+    <div><dt>건폐율</dt><dd>59.88%</dd><small>한도 60%, 여유 0.95㎡</small></div>
+    <div><dt>용적률</dt><dd>349.08%</dd><small>한도 350%, 여유 7.48㎡</small></div>
+    <div><dt>규모</dt><dd>지상 7 · 지하 4</dd><small>전체 5,412.1㎡</small></div>
+    <div><dt>높이</dt><dd>33.8m</dd><small>한도 60m</small></div>
+    <div><dt>스튜디오</dt><dd>4곳</dd><small>무대형 2 (116석, 96석) · 라디오 2</small></div>
+  </dl>
+  <p class="sub">도면마다 있는 「설명」 단추를 누르면 왼쪽에 설명이 펼쳐집니다. 층 구성, 방송 기능, 구조, 주차, 법규 점검은 위의 「부가 자료」에 있습니다.</p>
+</header>
+
+<section id="model" aria-label="3D 모델">
+  <div class="sec-head board-head"><span class="sec-no">01</span><h2>3D 모델</h2><button class="ghost lybtn" data-layer="p-concept" aria-expanded="false">설명</button></div>
+  <div class="toolbar">
+    <div class="seg" id="views" role="group" aria-label="보기">
+      <button data-view="aerial" aria-pressed="true">전경</button>
+      <button data-view="street" aria-pressed="false">거리</button>
+      <button data-view="walk" aria-pressed="false">건물 걷기</button>
+      <button data-view="s1" aria-pressed="false">스튜디오 1 안</button>
+      <button data-view="walk1" aria-pressed="false">스튜디오 1 걷기</button>
+      <button data-view="s2" aria-pressed="false">스튜디오 2 안</button>
+      <button data-view="walk2" aria-pressed="false">스튜디오 2 걷기</button>
+      <button data-view="section" aria-pressed="false">단면</button>
+      <button data-view="explode" aria-pressed="false">분해도</button>
+    </div>
+    <div class="seg" id="tod" role="group" aria-label="시간">
+      <button data-night="0" aria-pressed="true">낮</button>
+      <button data-night="1" aria-pressed="false">밤</button>
+    </div>
+    <button class="ghost" id="lblbtn" aria-pressed="true">이름표 끄기</button>
+    <button class="ghost" id="ctxbtn" aria-pressed="true">주변 건물 끄기</button>
+  </div>
+  <div class="stage3d">
+    <div id="gl"></div>
+    <div class="floors" id="floors" role="group" aria-label="층 선택"></div>
+    <div class="secctl" id="secctl"><label for="secy">자르는 위치 (남 ↔ 북)</label><input type="range" id="secy" min="10" max="27" step="0.5" value="21.5"><span id="secv">21.5m</span></div>
+    <div class="walkbar" id="walkbar" role="group" aria-label="걷기 보기 자리"><button data-wp="rear">맨 뒤</button><button data-wp="mid">객석 가운데</button><button data-wp="front">무대 앞</button><button data-wp="stage">무대 위</button></div>
+    <div class="liftbar" id="liftbar" role="group" aria-label="층 이동"></div>
+    <div class="fade" id="fade"></div>
+    <div class="hud" id="hud"></div>
+  </div>
+  <div class="hallbar">
+    <strong>스튜디오 2 객석</strong>
+    <div class="seg" id="s2mode" role="group" aria-label="스튜디오 2 객석 배치">
+      <button data-mode="seat" aria-pressed="true">좌석</button>
+      <button data-mode="stand" aria-pressed="false">스탠딩</button>
+    </div>
+    <p id="hdesc"></p>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="sec-head board-head"><span class="sec-no">02</span><h2>층별 평면도</h2><button class="ghost lybtn" data-layer="p-plans" aria-expanded="false">설명 · 실 목록</button></div>
+  <div class="seg" id="ptabs" role="group" aria-label="평면도 층"></div>
+  <div class="plan-wrap">
+    <div class="plan-side">
+      <div class="plan-title"><h3 id="ptitle"></h3><span class="mono" id="pmeta"></span></div>
+      <div class="legend" id="legend"></div>
+      <div class="legend flowkey" id="flowkey"></div>
+    </div>
+    <div class="drawing" id="plan"></div>
+    <button class="ghost" id="to3d">이 층을 3D로 보기</button>
+  </div>
+</section>
+
+<section id="section">
+  <div class="sec-head board-head"><span class="sec-no">03</span><h2>단면도와 입면도</h2><button class="ghost lybtn" data-layer="p-section" aria-expanded="false">설명 · 외관 구성</button></div>
+  <h3 class="fig-t">B–B′ 동서 단면 <small>스튜디오 가운데 통로에서 자름 · 북쪽을 봄 · 왼쪽이 서쪽</small></h3>
+  <div class="drawing sec" id="secEW"></div>
+  <h3 class="fig-t">A–A′ 남북 단면 <small>x = 12.5m에서 자름 · 서쪽을 봄 · 오른쪽이 신촌로</small></h3>
+  <div class="drawing sec" id="secNS"></div>
+  <h3 class="fig-t">신촌로 쪽 입면도 <small>북쪽에서 남쪽을 봄 · 왼쪽이 동쪽 모퉁이</small></h3>
+  <div class="drawing sec" id="elevN"></div>
+  <h3 class="fig-t">배면도 <small>남쪽 뒷마당에서 북쪽을 봄 · 왼쪽이 서쪽 · 지면 EL +5.5</small></h3>
+  <div class="drawing sec" id="elevS"></div>
+  <h3 class="fig-t">동측면도 <small>동쪽 도로에서 서쪽을 봄 · 오른쪽이 신촌로</small></h3>
+  <div class="drawing sec" id="elevE"></div>
+  <h3 class="fig-t">서측면도 <small>서쪽 인접 대지에서 동쪽을 봄 · 왼쪽이 신촌로</small></h3>
+  <div class="drawing sec" id="elevW"></div>
+</section>
+
+<section id="studios">
+  <div class="sec-head board-head"><span class="sec-no">04</span><h2>무대형 스튜디오</h2></div>
+  <div class="studio" id="studio1">
+    <div class="studio-head"><h3>스튜디오 1 · 계단식 116석</h3><button class="ghost" data-go="s1">3D로 보기</button><button class="ghost lybtn" data-layer="p-s1" aria-expanded="false">설명</button></div>
+    <div class="sp">
+      <div class="drawing sec" id="s1sec"></div>
+      <div class="drawing narrow" id="s1plan"></div>
+    </div>
+  </div>
+  <div class="studio" id="studio2">
+    <div class="studio-head"><h3>스튜디오 2 · 평면 96석</h3><button class="ghost" data-go="s2">3D로 보기</button><button class="ghost lybtn" data-layer="p-s2" aria-expanded="false">설명</button></div>
+    <div class="sp">
+      <div class="drawing sec" id="s2sec"></div>
+      <div class="drawing narrow" id="s2plan"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>이 설계안은 「아현동 804-2 층별 설계 지침」의 좌표와 가정을 바탕으로 한 계획 단계 검토입니다. 건축사의 설계, 구조·음향·소방 검토, 구청 협의를 대신하지 않습니다. 주차 대수, 경사로 기준, 어린이집 설치 조건, 음향 목표치는 확정 전 가정입니다.</p>
+</footer>
+
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
