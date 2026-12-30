@@ -1,0 +1,96 @@
+/* 도면 공통: 색 변수와 SVG 도면 스타일. index.html과 print.html이 함께 쓴다. */
+:root {
+  --paper: #eceef1;
+  --panel: #ffffff;
+  --ink: #141a22;
+  --muted: #5b6573;
+  --line: #c9ced6;
+  --accent: #dc3227;   /* 온에어 레드: 방송 신호, 강조 */
+  --tech: #2a69bd;     /* 유리, 조정실, 케이블 */
+  --c-hall: #d6584c; --c-control: #3f79c4; --c-support: #d7a341; --c-public: #2c9d96;
+  --c-office: #8b9ea9; --c-care: #e8c24a; --c-rest: #b58ad6; --c-core: #596069; --c-parking: #a3a8ad; --c-mech: #6d7a8e; --c-outdoor: #7aad66;
+  --display: "Gothic A1", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --mono: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;   /* 치수와 EL: 0이 8로 보이지 않는 글꼴 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #0f1318; --panel: #171c23; --ink: #e9ecf0; --muted: #9aa4b1; --line: #2c343f; --accent: #ff5146; --tech: #6aa6f2; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --paper: #0f1318; --panel: #171c23; --ink: #e9ecf0; --muted: #9aa4b1; --line: #2c343f; --accent: #ff5146; --tech: #6aa6f2; color-scheme: dark; }
+
+svg text { font-family: var(--body); fill: var(--ink); }
+.pl-t { font-size: 11.5px; font-weight: 600; } .pl-ts { font-size: 9.5px; }
+.pl-a, .pl-dim, .sc-d { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+.pl-a { font-weight: 400; }
+.pl-tx { font-size: 8.8px; fill: var(--muted); } .pl-tw { font-size: 10px; fill: #fff; font-weight: 600; }
+.pl-ctx { font-size: 11px; fill: var(--muted); letter-spacing: 0.06em; }
+.pl-red, .sc-red { fill: var(--accent) !important; }
+.pl-halo, .sc-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; stroke-opacity: 0.85; }
+.pl-site { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 7 4; }
+.pl-grid { stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 2 4; }
+.pl-floor { fill: var(--panel); stroke: none; }
+.pl-room, .sc-room { stroke: var(--ink); stroke-width: 1; }
+.cat-hall { fill: color-mix(in srgb, var(--c-hall) 30%, var(--panel)); } .cat-control { fill: color-mix(in srgb, var(--c-control) 28%, var(--panel)); }
+.cat-support { fill: color-mix(in srgb, var(--c-support) 30%, var(--panel)); } .cat-public { fill: color-mix(in srgb, var(--c-public) 26%, var(--panel)); }
+.cat-office { fill: color-mix(in srgb, var(--c-office) 26%, var(--panel)); } .cat-care { fill: color-mix(in srgb, var(--c-care) 38%, var(--panel)); }
+.cat-rest { fill: color-mix(in srgb, var(--c-rest) 32%, var(--panel)); }
+.cat-core { fill: color-mix(in srgb, var(--c-core) 24%, var(--panel)); } .cat-parking { fill: color-mix(in srgb, var(--c-parking) 22%, var(--panel)); }
+.cat-mech { fill: color-mix(in srgb, var(--c-mech) 30%, var(--panel)); } .cat-outdoor { fill: color-mix(in srgb, var(--c-outdoor) 28%, var(--panel)); }
+.pl-out { stroke-dasharray: 4 3; stroke-width: 0.8; } .pl-nowall { stroke: none; }
+.pl-outl { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linejoin: miter; }
+.pl-rail { fill: none; stroke: var(--ink); stroke-width: 0.9; stroke-dasharray: 5 2; }
+.pl-bub { fill: var(--panel); stroke: var(--muted); stroke-width: 1; } .pl-bubt { font-family: var(--mono); font-size: 8.5px; fill: var(--ink); } .pl-dimln { stroke: var(--muted); stroke-width: 0.8; }
+.pl-acc { fill: rgba(47,111,214,0.25); stroke: #2f6fd6; stroke-width: 1.2; } .pl-turn { fill: none; stroke: #2f6fd6; stroke-width: 0.9; stroke-dasharray: 3 3; } .pl-fix { fill: #fff; stroke: var(--muted); stroke-width: 0.8; } .sc-ceil { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 5 3; }
+.pl-shear { stroke: var(--accent); stroke-width: 3.4; opacity: 0.8; } .pl-gap { stroke: var(--panel); stroke-width: 4.4; } .pl-door { fill: none; stroke: var(--ink); stroke-width: 0.8; } .pl-fire { stroke: var(--accent); stroke-width: 1.4; } .pl-slide { stroke-width: 2; } .pl-track { stroke-dasharray: 2 2; }
+.pl-win, .sc-glass { stroke: var(--tech); stroke-width: 2.4; }
+.pl-stage, .sc-stage { fill: #23262c; stroke: var(--muted); stroke-width: 0.5; } .pl-led, .sc-led, .sc-rec { fill: var(--accent); }
+.pl-seat { fill: var(--c-hall); opacity: 0.8; } .pl-lock { fill: var(--panel); stroke: var(--ink); stroke-width: 0.9; stroke-dasharray: 3 2; }
+.pl-foh { fill: var(--ink); opacity: 0.72; }
+.pl-void { fill: url(#hatch); stroke: var(--accent); stroke-width: 1.2; } .pl-hatch { stroke: var(--accent); stroke-width: 0.8; opacity: 0.45; }
+.pl-set { fill: none; stroke: var(--muted); stroke-width: 0.8; } .pl-green { fill: #5f8f52; fill-opacity: 0.55; stroke: #7fb86a; stroke-width: 0.8; } .pl-raise { fill: none; stroke: var(--tech); stroke-width: 0.9; stroke-dasharray: 3 2; }
+.pl-arrh { fill: var(--muted); }
+.pl-flow { fill: none; stroke-width: 2; stroke-dasharray: 6 3; stroke-linejoin: round; }
+.pl-flow-a { stroke: var(--c-public); } .pl-fa { fill: var(--c-public); } .pl-flow-p { stroke: var(--c-support); } .pl-fp { fill: var(--c-support); } .pl-flow-e { stroke: var(--c-control); } .pl-fe { fill: var(--c-control); }
+.pl-fire { fill: url(#fireh); stroke: #d9a400; stroke-width: 1.8; } .pl-fireh { stroke: #d9a400; stroke-width: 1.1; opacity: 0.6; } .pl-bay { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 3; } .pl-play { fill: var(--c-care); opacity: 0.55; }
+.pl-stall { fill: none; stroke: var(--muted); stroke-width: 0.7; } .pl-court { fill: color-mix(in srgb, var(--c-parking) 34%, var(--panel)); } .pl-pv { fill: var(--tech); opacity: 0.35; }
+.pl-ev { fill: var(--panel); stroke: var(--ink); stroke-width: 0.8; } .pl-evx, .pl-tread { stroke: var(--muted); stroke-width: 0.5; } .pl-shaft { fill: color-mix(in srgb, var(--tech) 22%, var(--panel)); stroke: var(--tech); stroke-width: 0.8; }
+.pl-sec { stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 12 3 2 3; } .pl-secT { font-family: var(--mono); font-size: 12px; font-weight: 500; fill: var(--accent); }
+.pl-north { fill: var(--ink); } .pl-bar1 { fill: var(--ink); } .pl-bar2 { fill: none; stroke: var(--ink); stroke-width: 1; }
+.pl-colm { fill: var(--ink); }
+.pl-walk { fill: color-mix(in srgb, var(--c-public) 18%, var(--panel)); stroke: var(--c-public); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.pl-compact { fill: color-mix(in srgb, var(--c-control) 14%, var(--panel)); stroke: var(--c-control); stroke-width: 0.9; }
+.pl-acc { fill: color-mix(in srgb, var(--tech) 22%, var(--panel)); stroke: var(--tech); stroke-width: 0.8; }
+.pl-stack { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 2; }
+.pl-tier { stroke: var(--muted); stroke-width: 0.6; } .pl-over { opacity: 0.5; }
+.pl-trench { fill: color-mix(in srgb, var(--c-public) 24%, var(--panel)); stroke: none; }
+.pl-chair { fill: var(--panel); stroke: var(--ink); stroke-width: 0.8; } .pl-sofa { fill: color-mix(in srgb, var(--c-hall) 60%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; }
+.pl-back { fill: var(--ink); opacity: 0.6; } .pl-head { fill: var(--ink); } .pl-tbl { fill: #b48a5a; stroke: var(--ink); stroke-width: 0.6; }
+.pl-cam { fill: var(--tech); } .pl-arc { fill: none; stroke: var(--ink); stroke-width: 1; }
+.pl-flat { fill: color-mix(in srgb, var(--c-outdoor) 38%, var(--panel)); } .pl-rampc { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 8 3; }
+.sc-earth { fill: url(#earth); stroke: var(--muted); stroke-width: 1; } .sc-hatch { stroke: var(--muted); stroke-width: 0.6; opacity: 0.55; }
+.sc-tunnel { fill: var(--panel); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 3; }
+.sc-room { stroke-width: 0.6; }
+.sc-slab, .sc-wall { fill: var(--ink); } .sc-pipe { fill: var(--ink); }
+.sc-wire { stroke: var(--muted); stroke-width: 0.5; }
+.sc-fig { fill: var(--ink); stroke: var(--ink); stroke-width: 0; } .sc-figl { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-aud { fill: var(--muted); stroke: var(--muted); } .sc-perf { fill: var(--accent); stroke: var(--accent); }
+.sc-beam { stroke: none; } .sc-beamM { fill: #e2399a; opacity: 0.2; } .sc-beamA { fill: #f0a52a; opacity: 0.2; } .sc-beamW { fill: #f2d98a; opacity: 0.3; }
+.sc-bus { fill: color-mix(in srgb, var(--tech) 45%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; } .sc-car { fill: color-mix(in srgb, var(--muted) 40%, var(--panel)); stroke: var(--ink); stroke-width: 0.8; }
+.sc-sight { stroke: var(--accent); stroke-width: 0.9; stroke-dasharray: 3 3; }
+.sc-dim { stroke: var(--ink); stroke-width: 0.8; } .sc-d { fill: var(--ink); } .sc-el { stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.sc-t { font-size: 10.5px; } .sc-tb { font-size: 12.5px; font-weight: 600; } .sc-ts { font-size: 9.2px; fill: var(--muted); } .sc-sm { font-size: 8.5px; }
+.sc-tier { fill: color-mix(in srgb, var(--c-hall) 45%, var(--panel)); stroke: var(--ink); stroke-width: 0.6; }
+.sc-girder { fill: var(--muted); } .sc-raise { fill: color-mix(in srgb, var(--c-support) 60%, var(--panel)); } .sc-ramp { fill: var(--muted); }
+.sc-seat { fill: none; stroke: var(--c-hall); stroke-width: 1.2; } .sc-far { opacity: 0.45; } .sc-thin { stroke-width: 1; }
+/* 입면도와 프레임: 재료 색은 낮밤 테마와 상관없이 실제 색에 가깝게 둔다 */
+.el-cladf { fill: #5b5e65; } .el-joint { stroke: #1c1e22; stroke-width: 0.7; fill: none; }
+.el-concf { fill: #bfbcb4; } .el-cjoint { stroke: #8f8c85; stroke-width: 0.6; fill: none; } .el-tie { fill: #8f8c85; }
+.el-clad { fill: url(#clad); stroke: #1c1e22; stroke-width: 0.6; } .el-conc { fill: url(#conc); stroke: #8f8c85; stroke-width: 0.6; }
+.el-frame { fill: #f6f5f1; stroke: #5d6068; stroke-width: 0.8; } .el-fold { stroke: #9a9da3; stroke-width: 0.8; }
+.el-glass { fill: #a9cbdb; stroke: #33424d; stroke-width: 0.6; } .el-glassd { fill: #56707e; stroke: #26323a; stroke-width: 0.6; } .el-span { fill: #1f2a34; stroke: #26323a; stroke-width: 0.6; }
+.el-led { fill: url(#ledg); } .el-tick, .el-void, .el-door { fill: #0c0e11; } .el-door { stroke: #6f7177; stroke-width: 0.6; } .el-col { fill: #3a3e45; }
+.el-mull { stroke: #22272d; stroke-width: 0.9; } .el-louv { stroke: #14161a; stroke-width: 1.8; } .el-edge { stroke: #14161a; stroke-width: 1.1; }
+.el-onair { fill: none; stroke: var(--accent); stroke-width: 1.4; } .el-far { opacity: 0.6; }
+.el-tw, .el-td { font-size: 8.6px; } .el-tw { fill: #f2f2ee; } .el-td { fill: #22262b; font-weight: 600; } .el-tb { font-size: 10.5px; font-weight: 700; }
+.el-tk { fill: #ffd9cf; font-family: var(--mono); font-size: 7.5px; }
+.hp-room { fill: color-mix(in srgb, var(--c-hall) 12%, var(--panel)); stroke: var(--ink); stroke-width: 2.6; }
